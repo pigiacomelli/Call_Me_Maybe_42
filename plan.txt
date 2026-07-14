@@ -1,0 +1,22 @@
+Plano de Execução para Completar o Pipeline de Decodificação (decoder.py)
+
+1. Compreensão da Arquitetura:
+   - A classe `Decoder` atual implementa uma FSM (Máquina de Estados Finita) básica.
+   - O `generator.py` espera uma classe `ConstrainedDecoder` com a interface `.generate(prompt) -> str`.
+   - Vamos criar a `ConstrainedDecoder` que une a seleção de função (`Selector`) com a decodificação de argumentos (`Decoder`).
+
+2. Implementação da FSM (Logit Masking):
+   - STATE_START: permite apenas o token `{`.
+   - STATE_KEY: obriga a geração das aspas, do nome do parâmetro e fecha aspas. Como sabemos o `self._current_key`, podemos gerar a máscara restrita exatamente para essa sequência.
+   - STATE_COLON: permite apenas o token `:`.
+   - STATE_VALUE: baseado no tipo da variável (string, número, boolean), usa as listas de candidatos pré-computadas no `LLM` (`number_candidate_ids`, `boolean_candidate_ids`, etc.) para mascarar os logits. Vamos capturar a saída até fechar aspas (para string) ou até aparecer uma vírgula/chave final.
+   - STATE_COMMA_OR_END: se houver mais chaves, permite `,`; senão permite `}`.
+
+3. Máscara Otimizada:
+   - Vamos converter a lista de `allowed_tokens` num tensor ou aplicar um filtro `float("-inf")` sobre os logits do LLM, selecionando então o token com a maior probabilidade (argmax).
+
+4. Retorno:
+   - O FSM vai gerando a string JSON passo a passo e, ao fim do `decode()`, faremos um `json.loads` sobre o resultado gerado.
+
+5. Compliance:
+   - Garantiremos a compatibilidade com `mypy` definindo os `import`s corretos (ex: `FunctionDefinition`, `LLM`).
