@@ -1,4 +1,4 @@
-from value_decoders.base import ValueDecoder
+from src.value_decoders.base import ValueDecoder
 
 
 class BooleanDecoder(ValueDecoder):
@@ -38,7 +38,14 @@ class BooleanDecoder(ValueDecoder):
             raise ValueError("Invalid boolean token.")
 
         self._buffer = candidate
-        self._finished = self._is_complete_boolean(self._buffer)
+
+    def can_finalize(self) -> bool:
+        return self._is_complete_boolean(self._buffer)
+
+    def finalize(self) -> None:
+        if not self._is_complete_boolean(self._buffer):
+            raise ValueError("Boolean is not complete.")
+        self._finished = True
 
     def finished(self) -> bool:
         return self._finished
@@ -49,20 +56,17 @@ class BooleanDecoder(ValueDecoder):
 
         return self._buffer == "true"
 
-    ####################################################################
-    # Internal helpers
-    ####################################################################
+    def current_text(self) -> str:
+        return self._buffer
 
     def _is_valid_boolean_prefix(self, text: str) -> bool:
         """
         Return True if text can still become 'true' or 'false'.
         """
-
         return "true".startswith(text) or "false".startswith(text)
 
     def _is_complete_boolean(self, text: str) -> bool:
         """
         Return True if text is a complete JSON boolean.
         """
-
         return text in ("true", "false")

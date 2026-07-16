@@ -4,31 +4,12 @@ Wrapper for the small language model and tokenizer vocabulary.
 
 import json
 from llm_sdk import Small_LLM_Model
+from transformers.convert_slow_tokenizer import bytes_to_unicode
 from src.errors import (
     EmptyPromptError,
     InferenceError,
     VocabularyError,
 )
-
-
-def bytes_to_unicode() -> dict[int, str]:
-    """
-    Returns a dictionary mapping bytes to unicode characters.
-    """
-    bs = (
-        list(range(ord("!"), ord("~") + 1))
-        + list(range(ord("¡"), ord("¬") + 1))
-        + list(range(ord("®"), ord("ÿ") + 1))
-    )
-    cs = bs[:]
-    n = 0
-    for b in range(2**8):
-        if b not in bs:
-            bs.append(b)
-            cs.append(2**8 + n)
-            n += 1
-    cs_str = [chr(x) for x in cs]
-    return dict(zip(bs, cs_str))
 
 
 class LLM:
@@ -113,6 +94,12 @@ class LLM:
             raise EmptyPromptError("Input text cannot be empty.")
 
         return self._model.encode(text)[0].tolist()
+
+    def get_path_to_vocab_file(self) -> str:
+        """
+        Get the tokenizer vocabulary path used by the decoder.
+        """
+        return self._model.get_path_to_tokenizer_file()
 
     def get_logits(self, input_ids: list[int]) -> list[float]:
         """

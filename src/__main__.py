@@ -1,60 +1,106 @@
+import json
+
+from src.decoder import Decoder
 from src.llm import LLM
-from src.parser import load_functions
+from src.models import FunctionDefinition
+from src.parser import Parser
 
 
-FUNCTIONS_PATH = "data/input/functions_definition.json"
+def separator(title: str) -> None:
+    print("\n" + "=" * 80)
+    print(title)
+    print("=" * 80)
 
 
-def inspect_tokenization(llm: LLM, text: str) -> None:
-    ids = list(llm.encode(text))
-
-    print("=" * 60)
-    print(f"TEXT    : {repr(text)}")
-    print(f"TOKENS  : {ids}")
-    print(f"TOTAL   : {len(ids)}")
-
-
-def main():
+def main() -> None:
 
     llm = LLM()
+    decoder = Decoder(llm)
 
-    print("\nJSON TOKENS\n")
+    # ------------------------------------------------------------------
+    separator("TEST 1 - Vocabulary")
 
-    for token in [
-        "{",
-        "}",
-        ":",
-        ",",
-        "\"",
-        "true",
-        "false",
-        "null",
-        "0",
-        "42",
-        "3.14",
-        "-10",
-    ]:
-        inspect_tokenization(llm, token)
+    vocabulary = decoder._vocabulary
 
-    print("\nFUNCTION DEFINITIONS\n")
+    print(f"Vocabulary size: {len(vocabulary)}")
 
-    functions = load_functions(FUNCTIONS_PATH)
+    for token_id in range(10):
+        print(f"{token_id:4} -> {vocabulary[token_id]!r}")
+
+    # ------------------------------------------------------------------
+    separator("TEST 2 - Load Functions")
+
+    functions = Parser.load_functions(
+        "data/input/functions_definition.json"
+    )
+
+    print(f"Loaded {len(functions)} functions")
 
     for function in functions:
+        print(function.name)
 
-        print("\n" + "#" * 70)
-        print(f"FUNCTION: {function.name}")
+    # ------------------------------------------------------------------
+    separator("TEST 3 - Load Prompts")
 
-        inspect_tokenization(llm, function.name)
+    prompts = Parser.load_prompts(
+        "data/input/function_calling_tests.json"
+    )
 
-        print("\nParameters:")
+    print(f"Loaded {len(prompts)} prompts")
 
-        for parameter in function.parameters.keys():
-            inspect_tokenization(
-                llm,
-                f'"{parameter}"',
+    for prompt in prompts[:5]:
+        print(prompt.prompt)
+
+    # ------------------------------------------------------------------
+    separator("TEST 4 - Prompt Builder")
+
+    function = functions[0]
+
+    prompt = decoder._build_prompt(
+        prompt="Add 40 and 2",
+        selected_function=function,
+        parameter_name="a",
+        generated_value="",
+        previous_parameters={},
+    )
+
+    print(prompt)
+
+    # ------------------------------------------------------------------
+    separator("TEST 5 - Full Decoder")
+
+    result = decoder.decode(
+        prompt="Add 40 and 2",
+        selected_function=function,
+    )
+
+    print(json.dumps(result, indent=4))
+
+    # ------------------------------------------------------------------
+    separator("TEST 6 - Every Prompt")
+
+    from src.selector import Selector
+    selector = Selector(llm)
+
+    for prompt in prompts:
+
+        print("-" * 60)
+        print(prompt.prompt)
+
+        try:
+            # 1. Select the correct function dynamically!
+            selected = selector.select(prompt.prompt, functions)
+            
+            # 2. Decode parameters for the selected function
+            result = decoder.decode(
+                prompt=prompt.prompt,
+                selected_function=selected,
             )
 
+            print(json.dumps(result, indent=4))
+
+        except Exception as exc:
+            print(exc)
 
 if __name__ == "__main__":
     main()

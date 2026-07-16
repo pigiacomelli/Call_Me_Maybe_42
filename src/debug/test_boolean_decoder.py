@@ -1,0 +1,41 @@
+from src.value_decoders.factory import ValueDecoderFactory
+from src.llm import LLM
+from src.debug.printer import print_header, print_section, print_success, print_error
+from src.debug.report import report
+
+def run_test() -> None:
+    print_header("TEST 8 - BooleanDecoder")
+    try:
+        llm = LLM()
+        vocab = llm.id_to_token
+        
+        tests = ["true", "false"]
+        for t in tests:
+            print_section(f"Testing Boolean: {t}")
+            bd = ValueDecoderFactory.create("boolean")
+            
+            idx = 0
+            while not bd.finished() and idx < len(t):
+                valid = bd.valid_tokens(vocab)
+                print(f"State: {bd.current_text() or 'START'}")
+                
+                char = t[idx]
+                target_id = None
+                for tid, text in vocab.items():
+                    if text == char and tid in valid:
+                        target_id = tid
+                        break
+                if target_id is None:
+                    print(f"Could not find valid token for '{char}'.")
+                    break
+                    
+                print(f"Chosen token: {target_id} -> {repr(vocab[target_id])}")
+                bd.consume(target_id, vocab[target_id])
+                print(f"Partial boolean: {bd.current_text()}\n")
+                idx += 1
+                
+        print_success("BooleanDecoder")
+        report.pass_test("BooleanDecoder")
+    except Exception as e:
+        print_error(f"BooleanDecoder test failed: {e}")
+        report.fail_test("BooleanDecoder")

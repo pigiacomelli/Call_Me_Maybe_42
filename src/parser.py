@@ -7,97 +7,83 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from .errors import (
+from src.errors import (
     FileReadError,
     InvalidJsonError,
     InvalidSchemaError,
 )
-from .models import FunctionDefinition, PromptInput
+from src.models import FunctionDefinition, PromptInput
 
 
-def _load_json(path: str) -> list[dict]:
+class Parser:
     """
-    Reads a JSON file and returns its contents.
-
-    Args:
-        path: Path to the JSON file.
-
-    Returns:
-        A list of dictionaries loaded from the JSON file.
-
-    Raises:
-        FileReadError:
-            If the file cannot be opened.
-
-        InvalidJsonError:
-            If the file is not valid JSON.
+    Utility class responsible for loading and validating the project's
+    input JSON files.
     """
 
-    try:
-        with open(Path(path), "r", encoding="utf-8") as file:
-            return json.load(file)
+    @staticmethod
+    def _load_json(path: str) -> list[dict]:
+        """
+        Read a JSON file and return its contents.
+        """
 
-    except FileNotFoundError as e:
-        raise FileReadError(
-            f"File '{path}' was not found."
-        ) from e
+        try:
+            with open(Path(path), "r", encoding="utf-8") as file:
+                return json.load(file)
 
-    except PermissionError as e:
-        raise FileReadError(
-            f"Permission denied while reading '{path}'."
-        ) from e
+        except FileNotFoundError as exc:
+            raise FileReadError(
+                f"File '{path}' was not found."
+            ) from exc
 
-    except json.JSONDecodeError as e:
-        raise InvalidJsonError(
-            f"Invalid JSON inside '{path}'."
-        ) from e
+        except PermissionError as exc:
+            raise FileReadError(
+                f"Permission denied while reading '{path}'."
+            ) from exc
 
+        except json.JSONDecodeError as exc:
+            raise InvalidJsonError(
+                f"Invalid JSON inside '{path}'."
+            ) from exc
 
-def load_functions(path: str) -> list[FunctionDefinition]:
-    """
-    Loads every function definition from a JSON file.
+    @staticmethod
+    def load_functions(
+        path: str,
+    ) -> list[FunctionDefinition]:
+        """
+        Load every function definition from a JSON file.
+        """
 
-    Args:
-        path: Path to functions_definition.json
+        data = Parser._load_json(path)
 
-    Returns:
-        A list of FunctionDefinition objects.
-    """
+        try:
+            return [
+                FunctionDefinition(**item)
+                for item in data
+            ]
 
-    data = _load_json(path)
+        except ValidationError as exc:
+            raise InvalidSchemaError(
+                "Invalid function definition schema."
+            ) from exc
 
-    try:
-        return [
-            FunctionDefinition(**item)
-            for item in data
-        ]
+    @staticmethod
+    def load_prompts(
+        path: str,
+    ) -> list[PromptInput]:
+        """
+        Load every prompt from a JSON file.
+        """
 
-    except ValidationError as e:
-        raise InvalidSchemaError(
-            "Invalid function definition schema."
-        ) from e
+        data = Parser._load_json(path)
 
+        try:
+            return [
+                PromptInput(**item)
+                for item in data
+            ]
 
-def load_prompts(path: str) -> list[PromptInput]:
-    """
-    Loads every prompt from a JSON file.
-
-    Args:
-        path: Path to function_calling_tests.json
-
-    Returns:
-        A list of PromptInput objects.
-    """
-
-    data = _load_json(path)
-
-    try:
-        return [
-            PromptInput(**item)
-            for item in data
-        ]
-
-    except ValidationError as e:
-        raise InvalidSchemaError(
-            "Invalid prompt schema."
-        ) from e
+        except ValidationError as exc:
+            raise InvalidSchemaError(
+                "Invalid prompt schema."
+            ) from exc

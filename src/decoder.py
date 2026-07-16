@@ -1,238 +1,172 @@
 import json
 import numpy as np
-from src.llm import LLM
-from src.models import FunctionDefinition
 
-STATE_START = "STATE_START"
-STATE_OPEN_OBJECT = "STATE_OPEN_OBJECT"
-STATE_KEY = "STATE_KEY"
-STATE_VALUE = "STATE_VALUE"
-STATE_COMMA_OR_END = "STATE_COMMA_OR_END"
-STATE_END = "STATE_END"
+from src.llm import LLM
+from src.models import FunctionDefinition, ParameterDefinition
+from src.value_decoders.factory import ValueDecoderFactory
 
 
 class Decoder:
+
     def __init__(self, llm: LLM):
-        """
-        Inicializa o decoder responsável pelo constrained decoding.
-        """
         self._llm = llm
-
-        self._json_tokens = {
-            "open_object": self._llm.encode("{")[0],
-            "close_object": self._llm.encode("}")[0],
-            "colon": self._llm.encode(":")[0],
-            "comma": self._llm.encode(",")[0],
-            "quote": self._llm.encode('"')[0],
-        }
-
-        self._state = STATE_START
-        self._current_parameter = None
-        self._parameter_index = 0
-        self._expected_tokens = []
-        self._expected_index = 0
-        self._current_value_decoder = None
-
+        self._vocabulary = self._llm.id_to_token
     def decode(
         self,
         prompt: str,
         selected_function: FunctionDefinition,
     ) -> dict:
         """
-        Gera os parâmetros da função utilizando constrained decoding.
+        Generate a function call from a natural language prompt.
         """
-        # Reinicia o estado do decoder
-        self._reset_decoder()
 
-        # Constrói o prompt enviado ao modelo
-        llm_prompt = self._build_prompt(
-            prompt,
-            selected_function,
-        )
+        result = {
+            "prompt": prompt,
+            "name": selected_function.name,
+            "parameters": {},
+        }
 
-        # Gera o JSON dos parâmetros
-        json_text = self._generate_json(
-            llm_prompt,
-            selected_function,
-        )
+        for parameter_name, parameter in selected_function.parameters.items():
 
-        # Converte para dicionário Python
-        try:
-            parameters = json.loads(json_text)
-        except json.JSONDecodeError:
-            raise ValueError("The decoder generated an invalid JSON.")
+            value = self._generate_parameter(
+                prompt,
+                selected_function,
+                parameter_name,
+                parameter,
+                result["parameters"],
+            )
 
-        return parameters
+            result["parameters"][parameter_name] = value
 
+        return result
+    def _generate_parameter(
+        self,
+        prompt: str,
+        selected_function: FunctionDefinition,
+        parameter_name: str,
+        parameter: ParameterDefinition,
+        previous_parameters: dict,
+    ):
+        """
+        Generate a single parameter using constrained decoding.
+        """
+
+        decoder = ValueDecoderFactory.create(parameter.type)
+
+        separator_tokens = set()
+        for tid, text in self._vocabulary.items():
+            if not text:
+                continue
+            s = text.lstrip(" \t\r\n")
+            if not s:
+                # purely whitespace/newlines
+                separator_tokens.add(tid)
+            elif s.startswith(",") or s.startswith("}"):
+                separator_tokens.add(tid)
+
+        while not decoder.finished():
+
+            # Build the prompt for the current generation step
+            llm_prompt = self._build_prompt(
+                prompt,
+                selected_function,
+                parameter_name,
+                decoder.current_text(),
+                previous_parameters,
+            )
+
+            # Encode prompt
+            input_ids = list(self._llm.encode(llm_prompt))
+
+            # Query the model
+            logits = self._llm.get_logits(input_ids)
+
+            # Ask the decoder which tokens are valid
+            decoder_valid_tokens = decoder.valid_tokens(
+                self._vocabulary
+            )
+
+            valid_tokens = set(decoder_valid_tokens)
+            if decoder.can_finalize():
+                valid_tokens.update(separator_tokens)
+
+            # Mask invalid tokens
+            masked_logits = self._mask_logits(
+                logits,
+                valid_tokens,
+            )
+
+            # Select next token
+            token_id = self._select_token(
+                masked_logits
+            )
+            
+            token_text = self._vocabulary[token_id]
+
+            if token_id in separator_tokens and token_id not in decoder_valid_tokens:
+                decoder.finalize()
+                break
+
+            # Consume generated token
+            decoder.consume(
+                token_id,
+                token_text,
+            )
+
+        return decoder.value()
+    
     def _build_prompt(
         self,
         prompt: str,
         selected_function: FunctionDefinition,
+        parameter_name: str,
+        generated_value: str,
+        previous_parameters: dict,
     ) -> str:
         """
-        Retorna o prompt base para o modelo.
+        Build the prompt used for constrained decoding.
         """
-        return prompt
+        
+        # Adding previously generated parameters gives the LLM context 
+        # so it doesn't repeat the same extraction (e.g. grabbing 265 for both a and b).
+        prev_context = ""
+        if previous_parameters:
+            prev_context = "Previously generated parameters:\n" + "\n".join(
+                [f"{k}: {v}" for k, v in previous_parameters.items()]
+            ) + "\n\n"
 
-    def _generate_json(
-        self,
-        prompt: str,
-        selected_function: FunctionDefinition,
-    ) -> str:
-        """
-        Gera o JSON dos parâmetros utilizando constrained decoding.
-        """
-        prompt_ids = list(self._llm.encode(prompt))
-        generated_ids = []
+        return (
+            f"User request:\n{prompt}\n\n"
+            f"Selected function:\n{selected_function.name}\n\n"
+            f"{prev_context}"
+            f"Current parameter:\n{parameter_name}\n\n"
+            f"Current value:\n{generated_value}"
+        )
 
-        input_ids = prompt_ids
 
-        while self._state != STATE_END:
-            # Obtém os logits do próximo token
-            logits = self._llm.get_logits(input_ids)
-
-            # Descobre quais tokens são permitidos
-            valid_tokens = self._get_valid_tokens(selected_function)
-
-            # Escolhe o melhor token permitido
-            next_token = self._select_next_token(logits, valid_tokens)
-
-            # Adiciona o token gerado
-            generated_ids.append(next_token)
-
-            # Atualiza o estado da FSM
-            self._update_state(next_token, selected_function)
-
-            # Atualiza a entrada do modelo
-            input_ids = prompt_ids + generated_ids
-
-        return self._llm.decode(generated_ids)
-
-    def _reset_decoder(self) -> None:
-        """
-        Reinicia o estado interno do decoder antes de uma nova geração.
-        """
-        self._state = STATE_START
-        self._parameter_index = 0
-        self._current_parameter = None
-        self._expected_tokens = []
-        self._expected_index = 0
-        self._current_value_decoder = None
-
-    def _update_state(
-        self,
-        token: int,
-        selected_function: FunctionDefinition,
-    ) -> None:
-        """
-        Atualiza o estado da FSM após a geração de um token.
-        """
-        # Ainda estamos escrevendo uma sequência (ex: string de chave)?
-        if self._expected_tokens:
-            self._expected_index += 1
-            if self._expected_index < len(self._expected_tokens):
-                return
-
-            # Sequência terminou
-            self._expected_tokens = []
-            self._expected_index = 0
-
-        if self._state == STATE_START:
-            self._state = STATE_OPEN_OBJECT
-            return
-
-        if self._state == STATE_OPEN_OBJECT:
-            parameters = list(selected_function.parameters.keys())
-            if not parameters:
-                self._state = STATE_END
-                return
-            self._state = STATE_KEY
-            return
-
-        if self._state == STATE_KEY:
-            self._state = STATE_VALUE
-            
-            # Inicializa o decodificador do valor
-            parameters = list(selected_function.parameters.values())
-            parameter = parameters[self._parameter_index]
-            
-            # Delega a criação para a fábrica
-            from src.value_decoders.factory import get_decoder
-            
-            self._current_value_decoder = get_decoder(parameter.type, self._llm)
-            self._current_value_decoder.reset()
-            return
-
-        if self._state == STATE_VALUE:
-            if self._current_value_decoder:
-                self._current_value_decoder.consume(token)
-                
-                # Se o decodificador finalizou o valor
-                if self._current_value_decoder.finished():
-                    self._parameter_index += 1
-                    self._state = STATE_COMMA_OR_END
-            return
-
-        if self._state == STATE_COMMA_OR_END:
-            total = len(selected_function.parameters)
-            if self._parameter_index < total:
-                self._state = STATE_KEY
-            else:
-                self._state = STATE_END
-            return
-
-    def _get_valid_tokens(
-        self,
-        selected_function: FunctionDefinition,
-    ) -> list[int]:
-        """
-        Retorna os tokens permitidos no estado atual.
-        """
-        # Ainda existe uma sequência sendo escrita?
-        if self._expected_tokens:
-            return [self._expected_tokens[self._expected_index]]
-
-        if self._state == STATE_START:
-            return [self._json_tokens["open_object"]]
-
-        if self._state == STATE_OPEN_OBJECT:
-            parameters = list(selected_function.parameters.keys())
-            if not parameters:
-                return [self._json_tokens["close_object"]]
-
-            self._current_parameter = parameters[self._parameter_index]
-            self._expected_tokens = list(
-                self._llm.encode(f'"{self._current_parameter}"')
-            )
-            return [self._expected_tokens[0]]
-
-        if self._state == STATE_KEY:
-            return [self._json_tokens["colon"]]
-
-        if self._state == STATE_VALUE:
-            if self._current_value_decoder:
-                return self._current_value_decoder.valid_tokens()
-            return []
-
-        if self._state == STATE_COMMA_OR_END:
-            total = len(selected_function.parameters)
-            if self._parameter_index < total:
-                return [self._json_tokens["comma"]]
-            return [self._json_tokens["close_object"]]
-
-        return []
-
-    def _select_next_token(
+    def _mask_logits(
         self,
         logits: list[float],
-        valid_tokens: list[int],
-    ) -> int:
+        valid_tokens: set[int],
+    ) -> np.ndarray:
         """
-        Escolhe o token de maior probabilidade entre os tokens válidos.
+        Mask every invalid token by assigning it -infinity.
+
+        Only tokens contained in valid_tokens can be selected.
         """
+
         masked = np.full(len(logits), -np.inf)
 
         for token in valid_tokens:
             masked[token] = logits[token]
 
-        return int(np.argmax(masked))
+        return masked
+    def _select_token(
+    self,
+    masked_logits: np.ndarray,
+    ) -> int:
+        """
+        Select the most probable valid token.
+        """
+
+        return int(np.argmax(masked_logits))

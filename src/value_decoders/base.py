@@ -27,9 +27,28 @@ class ValueDecoder(ABC):
         """
         Consume one generated token.
         """
+    @abstractmethod
+    def current_text(self) -> str:
+        """
+        Return the text generated so far.
+        """
+    @abstractmethod
+    def can_finalize(self) -> bool:
+        """
+        Return True if the decoder is in a valid state to be finalized.
+        """
+
+    @abstractmethod
+    def finalize(self) -> None:
+        """
+        Mark the generation as finished.
+        """
 
     @abstractmethod
     def finished(self) -> bool:
+        """
+        Return True ONLY if finalize() has been called.
+        """
         ...
 
     @abstractmethod

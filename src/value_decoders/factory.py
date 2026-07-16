@@ -1,7 +1,7 @@
-from value_decoders.base import ValueDecoder
-from value_decoders.number_decoder import NumberDecoder
-from value_decoders.string_decoder import StringDecoder
-from value_decoders.boolean_decoder import BooleanDecoder
+from src.value_decoders.base import ValueDecoder
+from src.value_decoders.number_decoder import NumberDecoder
+from src.value_decoders.string_decoder import StringDecoder
+from src.value_decoders.boolean_decoder import BooleanDecoder
 
 
 class ValueDecoderFactory:
