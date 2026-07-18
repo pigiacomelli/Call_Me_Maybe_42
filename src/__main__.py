@@ -1,106 +1,89 @@
-import json
+"""
+Application entry point.
+"""
 
+from src.cli import parse_args
 from src.decoder import Decoder
+from src.generator import Generator
 from src.llm import LLM
-from src.models import FunctionDefinition
 from src.parser import Parser
+from src.selector import Selector
+from src.validator import Validator
+from src.writer import Writer
+from src.models import FunctionCall
 
 
-def separator(title: str) -> None:
-    print("\n" + "=" * 80)
-    print(title)
-    print("=" * 80)
-
-
-def main() -> None:
-
-    llm = LLM()
-    decoder = Decoder(llm)
-
-    # ------------------------------------------------------------------
-    separator("TEST 1 - Vocabulary")
-
-    vocabulary = decoder._vocabulary
-
-    print(f"Vocabulary size: {len(vocabulary)}")
-
-    for token_id in range(10):
-        print(f"{token_id:4} -> {vocabulary[token_id]!r}")
-
-    # ------------------------------------------------------------------
-    separator("TEST 2 - Load Functions")
+def run(
+    functions_path: str,
+    input_path: str,
+    output_path: str,
+) -> None:
+    """
+    Execute the complete pipeline.
+    """
 
     functions = Parser.load_functions(
-        "data/input/functions_definition.json"
+        functions_path,
     )
-
-    print(f"Loaded {len(functions)} functions")
-
-    for function in functions:
-        print(function.name)
-
-    # ------------------------------------------------------------------
-    separator("TEST 3 - Load Prompts")
 
     prompts = Parser.load_prompts(
-        "data/input/function_calling_tests.json"
+        input_path,
     )
 
-    print(f"Loaded {len(prompts)} prompts")
+    llm = LLM()
 
-    for prompt in prompts[:5]:
-        print(prompt.prompt)
-
-    # ------------------------------------------------------------------
-    separator("TEST 4 - Prompt Builder")
-
-    function = functions[0]
-
-    prompt = decoder._build_prompt(
-        prompt="Add 40 and 2",
-        selected_function=function,
-        parameter_name="a",
-        generated_value="",
-        previous_parameters={},
-    )
-
-    print(prompt)
-
-    # ------------------------------------------------------------------
-    separator("TEST 5 - Full Decoder")
-
-    result = decoder.decode(
-        prompt="Add 40 and 2",
-        selected_function=function,
-    )
-
-    print(json.dumps(result, indent=4))
-
-    # ------------------------------------------------------------------
-    separator("TEST 6 - Every Prompt")
-
-    from src.selector import Selector
     selector = Selector(llm)
 
-    for prompt in prompts:
+    decoder = Decoder(llm)
 
-        print("-" * 60)
-        print(prompt.prompt)
+    generator = Generator(
+        selector=selector,
+        decoder=decoder,
+    )
 
-        try:
-            # 1. Select the correct function dynamically!
-            selected = selector.select(prompt.prompt, functions)
-            
-            # 2. Decode parameters for the selected function
-            result = decoder.decode(
-                prompt=prompt.prompt,
-                selected_function=selected,
-            )
+    results = generator.generate(
+        prompts=prompts,
+        functions=functions,
+    )
 
-            print(json.dumps(result, indent=4))
+    function_calls = [
+        FunctionCall(
+            prompt=r["prompt"],
+            name=r["name"],
+            parameters=r["parameters"]
+        ) for r in results
+    ]
 
-        except Exception as exc:
-            print(exc)
+    Validator.validate(
+        results=function_calls,
+        functions=functions,
+    )
+
+    Writer.write(
+        output_path=output_path,
+        results=results,
+    )
+
+
+import sys
+
+def main() -> None:
+    """
+    Application entry point.
+    """
+
+    args = parse_args()
+
+    try:
+        run(
+            functions_path=args.functions_definition,
+            input_path=args.input,
+            output_path=args.output,
+        )
+    except Exception as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        sys.exit(1)
+
 
 if __name__ == "__main__":
     main()

@@ -19,6 +19,14 @@ class InvalidSchemaError(ParserError):
     """Raised when the JSON does not match the expected schema."""
 
 
+class ValidationError(Exception):
+    """Raised when validation fails."""
+
+
+class WriterError(Exception):
+    """Raised when writing output fails."""
+
+
 class LLMError(Exception):
     """Base exception for LLM errors."""
 

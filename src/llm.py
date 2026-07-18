@@ -3,7 +3,7 @@ Wrapper for the small language model and tokenizer vocabulary.
 """
 
 import json
-from llm_sdk import Small_LLM_Model
+from llm_sdk import Small_LLM_Model  # type: ignore
 from transformers.convert_slow_tokenizer import bytes_to_unicode
 from src.errors import (
     EmptyPromptError,
@@ -93,13 +93,15 @@ class LLM:
         if not text.strip():
             raise EmptyPromptError("Input text cannot be empty.")
 
-        return self._model.encode(text)[0].tolist()
+        result: list[int] = self._model.encode(text)[0].tolist()
+        return result
 
     def get_path_to_vocab_file(self) -> str:
         """
         Get the tokenizer vocabulary path used by the decoder.
         """
-        return self._model.get_path_to_tokenizer_file()
+        path: str = self._model.get_path_to_tokenizer_file()
+        return path
 
     def get_logits(self, input_ids: list[int]) -> list[float]:
         """
@@ -109,7 +111,9 @@ class LLM:
             raise EmptyPromptError("Input IDs cannot be empty.")
 
         try:
-            return self._model.get_logits_from_input_ids(input_ids)
+            logits: list[float] = \
+                self._model.get_logits_from_input_ids(input_ids)
+            return logits
 
         except Exception as e:
             raise InferenceError(

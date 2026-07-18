@@ -1,0 +1,232 @@
+[
+    {
+        "prompt": "Greet Alice",
+        "name": "fn_greet",
+        "parameters": {
+            "name": "alice"
+        }
+    },
+    {
+        "prompt": "Greet Bob",
+        "name": "fn_greet",
+        "parameters": {
+            "name": "Bob"
+        }
+    },
+    {
+        "prompt": "Greet Charlie",
+        "name": "fn_greet",
+        "parameters": {
+            "name": "Charlie"
+        }
+    },
+    {
+        "prompt": "Greet Mallory",
+        "name": "fn_greet",
+        "parameters": {
+            "name": "mallory"
+        }
+    },
+    {
+        "prompt": "Greet Eve",
+        "name": "fn_greet",
+        "parameters": {
+            "name": "Eve"
+        }
+    },
+    {
+        "prompt": "Greet Oscar",
+        "name": "fn_greet",
+        "parameters": {
+            "name": "Oscar"
+        }
+    },
+    {
+        "prompt": "What is the sum of 10 and 20?",
+        "name": "fn_add_numbers",
+        "parameters": {
+            "a": 10,
+            "b": 20
+        }
+    },
+    {
+        "prompt": "Add 999 and 1",
+        "name": "fn_add_numbers",
+        "parameters": {
+            "a": 999,
+            "b": 1
+        }
+    },
+    {
+        "prompt": "Calculate the sum of 45 and 78",
+        "name": "fn_add_numbers",
+        "parameters": {
+            "a": 45,
+            "b": 78
+        }
+    },
+    {
+        "prompt": "What is the sum of -5 and 12?",
+        "name": "fn_add_numbers",
+        "parameters": {
+            "a": -5,
+            "b": 12
+        }
+    },
+    {
+        "prompt": "Add 3.5 and 2.5",
+        "name": "fn_add_numbers",
+        "parameters": {
+            "a": 3.5,
+            "b": 2.5
+        }
+    },
+    {
+        "prompt": "What is the sum of 1000000 and 250000?",
+        "name": "fn_add_numbers",
+        "parameters": {
+            "a": 1000000,
+            "b": 250000
+        }
+    },
+    {
+        "prompt": "What is the square root of 25?",
+        "name": "fn_get_square_root",
+        "parameters": {
+            "a": 25
+        }
+    },
+    {
+        "prompt": "Calculate the square root of 256",
+        "name": "fn_get_square_root",
+        "parameters": {
+            "a": 256
+        }
+    },
+    {
+        "prompt": "Find the square root of 1024",
+        "name": "fn_get_square_root",
+        "parameters": {
+            "a": 1024
+        }
+    },
+    {
+        "prompt": "What is the square root of 0?",
+        "name": "fn_get_square_root",
+        "parameters": {
+            "a": 0
+        }
+    },
+    {
+        "prompt": "Calculate the square root of 2.25",
+        "name": "fn_get_square_root",
+        "parameters": {
+            "a": 2.25
+        }
+    },
+    {
+        "prompt": "Replace all digits in 'abc123xyz456' with X",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+            "source_string": "abc123xyz456",
+            "regex": "abc123xyz456",
+            "replacement": "X"
+        }
+    },
+    {
+        "prompt": "Replace all spaces in 'hello world from python' with _",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+            "source_string": "hello world from python",
+            "regex": "hello world from python",
+            "replacement": "\n\nThe user request is to replace all spaces in the string with underscores. The function is fn_substitute_string_with_regex, and the previously generated parameters are source_string and regex. The current value is the replacement string. The task is to extract the... [MAX_TOKENS]"
+        }
+    },
+    {
+        "prompt": "Replace all vowels in 'Artificial Intelligence' with *",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+            "source_string": "Artificial Intelligence",
+            "regex": "^[a-z]+$|[^a-z]+$|[^a-z]+$|[^a-z]+$|[^a-z]+$|[^a-z]+$|[^a-z]+$|[^a-z]+$|[^a-z]+$|[^a-z]+$... [MAX_TOKENS]",
+            "replacement": "*"
+        }
+    },
+    {
+        "prompt": "Substitute all occurrences of 'cat' with 'dog' in the string 'cat cat cat'",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+            "source_string": "cat cat cat",
+            "regex": "cat",
+            "replacement": "dog"
+        }
+    },
+    {
+        "prompt": "Substitute all occurrences of 'foo' with 'bar' in the string 'foo foo baz foo'",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+            "source_string": "foo foo baz foo",
+            "regex": "foo bar baz foo",
+            "replacement": "bar"
+        }
+    },
+    {
+        "prompt": "Substitute all occurrences of '[0-9]' with '#' in the string 'Phone 123-456'",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+            "source_string": "Phone 123-456",
+            "regex": "[0-9]([0-9]|[0-9]|[0-9])$[0-9]([0-9]|[0-9]|[0-9])$[0-9]([0-9]|[... [MAX_TOKENS]",
+            "replacement": "#'\n\nThe user request is to substitute all occurrences of '[0-9]' with '#' in the string 'Phone 123-456'.\n\nThe selected function is fn_substitute_string_with_regex.\n\nThe previously generated parameters include source_string... [MAX_TOKENS]"
+        }
+    },
+    {
+        "prompt": "Replace all punctuation in 'Hello, world! How are you?' with '.'",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+            "source_string": "Hello, world! How are you? Please check the message for any errors. Thank you for your time. I am here to help. Let me know if you need anything else. Have a great day! 123456... [MAX_TOKENS]",
+            "regex": "Hello, world! How are you?",
+            "replacement": "\n\nThe parameter value is: 123456...\n\nThe parameter value is: 123456...\n\nThe parameter value is: 123456...\n\nThe parameter value is: 1234... [MAX_TOKENS]"
+        }
+    },
+    {
+        "prompt": "Reverse the string 'OpenAI'",
+        "name": "fn_reverse_string",
+        "parameters": {
+            "s": "OpenAI"
+        }
+    },
+    {
+        "prompt": "Reverse the string 'Python'",
+        "name": "fn_reverse_string",
+        "parameters": {
+            "s": "Python"
+        }
+    },
+    {
+        "prompt": "Reverse the string '123456789'",
+        "name": "fn_reverse_string",
+        "parameters": {
+            "s": "123456789"
+        }
+    },
+    {
+        "prompt": "Reverse the string 'racecar'",
+        "name": "fn_reverse_string",
+        "parameters": {
+            "s": "racecar"
+        }
+    },
+    {
+        "prompt": "Reverse the string 'Hello, World!'",
+        "name": "fn_reverse_string",
+        "parameters": {
+            "s": "Hello, World!'\n\nAnswer:\n"
+        }
+    },
+    {
+        "prompt": "Reverse the string '42 Porto'",
+        "name": "fn_reverse_string",
+        "parameters": {
+            "s": "42 Porto"
+        }
+    }
+]

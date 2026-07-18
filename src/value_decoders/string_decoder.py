@@ -66,7 +66,10 @@ class StringDecoder(ValueDecoder):
             raise ValueError("Invalid string token.")
 
         for char in token_text:
-            self._state = self._transition(self._state, char)
+            next_state = self._transition(self._state, char)
+            if next_state is None:
+                raise ValueError("Invalid transition")
+            self._state = next_state
 
         self._buffer += token_text
 

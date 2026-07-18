@@ -1,0 +1,92 @@
+[
+    {
+        "prompt": "Greet Alice"
+    },
+    {
+        "prompt": "Greet Bob"
+    },
+    {
+        "prompt": "Greet Charlie"
+    },
+    {
+        "prompt": "Greet Mallory"
+    },
+    {
+        "prompt": "Greet Eve"
+    },
+    {
+        "prompt": "Greet Oscar"
+    },
+    {
+        "prompt": "What is the sum of 10 and 20?"
+    },
+    {
+        "prompt": "Add 999 and 1"
+    },
+    {
+        "prompt": "Calculate the sum of 45 and 78"
+    },
+    {
+        "prompt": "What is the sum of -5 and 12?"
+    },
+    {
+        "prompt": "Add 3.5 and 2.5"
+    },
+    {
+        "prompt": "What is the sum of 1000000 and 250000?"
+    },
+    {
+        "prompt": "What is the square root of 25?"
+    },
+    {
+        "prompt": "Calculate the square root of 256"
+    },
+    {
+        "prompt": "Find the square root of 1024"
+    },
+    {
+        "prompt": "What is the square root of 0?"
+    },
+    {
+        "prompt": "Calculate the square root of 2.25"
+    },
+    {
+        "prompt": "Replace all digits in 'abc123xyz456' with X"
+    },
+    {
+        "prompt": "Replace all spaces in 'hello world from python' with _"
+    },
+    {
+        "prompt": "Replace all vowels in 'Artificial Intelligence' with *"
+    },
+    {
+        "prompt": "Substitute all occurrences of 'cat' with 'dog' in the string 'cat cat cat'"
+    },
+    {
+        "prompt": "Substitute all occurrences of 'foo' with 'bar' in the string 'foo foo baz foo'"
+    },
+    {
+        "prompt": "Substitute all occurrences of '[0-9]' with '#' in the string 'Phone 123-456'"
+    },
+    {
+        "prompt": "Replace all punctuation in 'Hello, world! How are you?' with '.'"
+    },
+    {
+        "prompt": "Reverse the string 'OpenAI'"
+    },
+    {
+        "prompt": "Reverse the string 'Python'"
+    },
+    {
+        "prompt": "Reverse the string '123456789'"
+    },
+    {
+        "prompt": "Reverse the string 'racecar'"
+    },
+    {
+        "prompt": "Reverse the string 'Hello, World!'"
+    },
+    {
+        "prompt": "Reverse the string '42 Porto'"
+    }
+]

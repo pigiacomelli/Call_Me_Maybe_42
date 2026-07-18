@@ -1,9 +1,14 @@
 from src.models import FunctionDefinition
 
 
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+    from src.llm import LLM
+
+
 class Selector:
 
-    def __init__(self, llm):
+    def __init__(self, llm: "LLM") -> None:
         self._llm = llm
 
     def _build_prompt(
@@ -15,7 +20,8 @@ class Selector:
         lines = []
 
         lines.append("You are a function selector.")
-        lines.append("Choose exactly one function that best matches the user request.")
+        lines.append(
+            "Choose exactly one function that best matches the user request.")
         lines.append("Return ONLY the function name.")
         lines.append("")
 
@@ -97,6 +103,8 @@ class Selector:
                 best_logit = logits[token]
                 best_token = token
 
+        if best_token is None:
+            raise ValueError("No valid token found")
         return best_token
 
     def _is_complete_function(
@@ -119,7 +127,7 @@ class Selector:
     ) -> str:
 
         input_ids = self._llm.encode(context)
-        generated_ids = []
+        generated_ids: list[int] = []
 
         while True:
 
@@ -145,8 +153,10 @@ class Selector:
                 break
 
         for function in tokenized_functions:
-                if generated_ids == function["token_ids"]:
-                    return function["name"]
+            if generated_ids == function["token_ids"]:
+                return str(function["name"])
+
+        return ""
 
     def select(
         self,

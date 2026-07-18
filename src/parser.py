@@ -29,7 +29,8 @@ class Parser:
 
         try:
             with open(Path(path), "r", encoding="utf-8") as file:
-                return json.load(file)
+                data: list[dict] = json.load(file)
+                return data
 
         except FileNotFoundError as exc:
             raise FileReadError(
