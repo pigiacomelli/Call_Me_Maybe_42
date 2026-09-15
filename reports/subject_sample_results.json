@@ -1,0 +1,257 @@
+{
+  "generated_at": "2026-09-14T23:10:13.768637+00:00",
+  "profile": "subject-sample-11",
+  "model": "Qwen/Qwen3-0.6B",
+  "total_cases": 11,
+  "generated_cases": 11,
+  "elapsed_seconds": 53.784,
+  "performance_limit_seconds": 300.0,
+  "within_performance_limit": true,
+  "metrics": {
+    "json_validity_percent": 100.0,
+    "function_accuracy_percent": 100.0,
+    "parameter_accuracy_percent": 100.0,
+    "schema_validity_percent": 100.0,
+    "exact_accuracy_percent": 100.0,
+    "passed": 11,
+    "failed": 0
+  },
+  "cases": [
+    {
+      "index": 1,
+      "prompt": "What is the sum of 2 and 3?",
+      "expected_function": "fn_add_numbers",
+      "expected_parameters": {
+        "a": 2.0,
+        "b": 3.0
+      },
+      "generated": {
+        "prompt": "What is the sum of 2 and 3?",
+        "name": "fn_add_numbers",
+        "parameters": {
+          "a": 2,
+          "b": 3
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 2,
+      "prompt": "What is the sum of 265 and 345?",
+      "expected_function": "fn_add_numbers",
+      "expected_parameters": {
+        "a": 265.0,
+        "b": 345.0
+      },
+      "generated": {
+        "prompt": "What is the sum of 265 and 345?",
+        "name": "fn_add_numbers",
+        "parameters": {
+          "a": 265,
+          "b": 345
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 3,
+      "prompt": "Greet shrek",
+      "expected_function": "fn_greet",
+      "expected_parameters": {
+        "name": "shrek"
+      },
+      "generated": {
+        "prompt": "Greet shrek",
+        "name": "fn_greet",
+        "parameters": {
+          "name": "shrek"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 4,
+      "prompt": "Greet john",
+      "expected_function": "fn_greet",
+      "expected_parameters": {
+        "name": "john"
+      },
+      "generated": {
+        "prompt": "Greet john",
+        "name": "fn_greet",
+        "parameters": {
+          "name": "john"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 5,
+      "prompt": "Reverse the string 'hello'",
+      "expected_function": "fn_reverse_string",
+      "expected_parameters": {
+        "s": "hello"
+      },
+      "generated": {
+        "prompt": "Reverse the string 'hello'",
+        "name": "fn_reverse_string",
+        "parameters": {
+          "s": "hello"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 6,
+      "prompt": "Reverse the string 'world'",
+      "expected_function": "fn_reverse_string",
+      "expected_parameters": {
+        "s": "world"
+      },
+      "generated": {
+        "prompt": "Reverse the string 'world'",
+        "name": "fn_reverse_string",
+        "parameters": {
+          "s": "world"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 7,
+      "prompt": "What is the square root of 16?",
+      "expected_function": "fn_get_square_root",
+      "expected_parameters": {
+        "a": 16.0
+      },
+      "generated": {
+        "prompt": "What is the square root of 16?",
+        "name": "fn_get_square_root",
+        "parameters": {
+          "a": 16
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 8,
+      "prompt": "Calculate the square root of 144",
+      "expected_function": "fn_get_square_root",
+      "expected_parameters": {
+        "a": 144.0
+      },
+      "generated": {
+        "prompt": "Calculate the square root of 144",
+        "name": "fn_get_square_root",
+        "parameters": {
+          "a": 144
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 9,
+      "prompt": "Replace all numbers in \"Hello 34 I'm 233 years old\" with NUMBERS",
+      "expected_function": "fn_substitute_string_with_regex",
+      "expected_parameters": {
+        "source_string": "Hello 34 I'm 233 years old",
+        "regex": "[0-9]+",
+        "replacement": "NUMBERS"
+      },
+      "generated": {
+        "prompt": "Replace all numbers in \"Hello 34 I'm 233 years old\" with NUMBERS",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+          "source_string": "Hello 34 I'm 233 years old",
+          "regex": "[0-9]+",
+          "replacement": "NUMBERS"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 10,
+      "prompt": "Replace all vowels in 'Programming is fun' with asterisks",
+      "expected_function": "fn_substitute_string_with_regex",
+      "expected_parameters": {
+        "source_string": "Programming is fun",
+        "regex": "[aeiouAEIOU]",
+        "replacement": "*"
+      },
+      "generated": {
+        "prompt": "Replace all vowels in 'Programming is fun' with asterisks",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+          "source_string": "Programming is fun",
+          "regex": "[aeiouAEIOU]",
+          "replacement": "*"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 11,
+      "prompt": "Substitute the word 'cat' with 'dog' in 'The cat sat on the mat with another cat'",
+      "expected_function": "fn_substitute_string_with_regex",
+      "expected_parameters": {
+        "source_string": "The cat sat on the mat with another cat",
+        "regex": "cat",
+        "replacement": "dog"
+      },
+      "generated": {
+        "prompt": "Substitute the word 'cat' with 'dog' in 'The cat sat on the mat with another cat'",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+          "source_string": "The cat sat on the mat with another cat",
+          "regex": "cat",
+          "replacement": "dog"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    }
+  ]
+}

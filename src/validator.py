@@ -1,32 +1,21 @@
-"""
-Validate generated function calls.
-"""
+"""Validate generated function calls against their definitions."""
 
 from src.errors import ValidationError
 from src.models import FunctionCall, FunctionDefinition
 
 
 class Validator:
-    """
-    Validate generated function calls.
-    """
+    """Validate generated calls against the supplied function schemas."""
 
     @staticmethod
     def validate(
         results: list[FunctionCall],
         functions: list[FunctionDefinition],
     ) -> None:
-        """
-        Validate every generated function call.
-        """
-
-        functions_by_name = {
-            function.name: function
-            for function in functions
-        }
+        """Validate every generated function call."""
+        functions_by_name = {function.name: function for function in functions}
 
         for result in results:
-
             function = Validator._find_function(
                 result.name,
                 functions_by_name,
@@ -52,48 +41,32 @@ class Validator:
         function_name: str,
         functions: dict[str, FunctionDefinition],
     ) -> FunctionDefinition:
-        """
-        Return the corresponding function definition.
-        """
-
+        """Return the corresponding function definition."""
         if function_name not in functions:
-            raise ValidationError(
-                f"Unknown function '{function_name}'."
-            )
+            raise ValidationError(f"Unknown function '{function_name}'.")
 
         return functions[function_name]
 
     @staticmethod
     def _validate_required_parameters(
-        parameters: dict,
+        parameters: dict[str, object],
         function: FunctionDefinition,
     ) -> None:
-        """
-        Validate required parameters.
-        """
-
+        """Ensure that every required parameter is present."""
         for parameter in function.parameters:
-
             if parameter not in parameters:
-
                 raise ValidationError(
-                    f"Missing parameter '{parameter}' "
-                    f"for function '{function.name}'."
+                    f"Missing parameter '{parameter}' for function '{function.name}'."
                 )
 
     @staticmethod
     def _validate_extra_parameters(
-        parameters: dict,
+        parameters: dict[str, object],
         function: FunctionDefinition,
     ) -> None:
-        """
-        Validate unexpected parameters.
-        """
-
+        """Ensure that no unexpected parameter is present."""
         for parameter in parameters:
-
             if parameter not in function.parameters:
-
                 raise ValidationError(
                     f"Unexpected parameter '{parameter}' "
                     f"for function '{function.name}'."
@@ -101,18 +74,12 @@ class Validator:
 
     @staticmethod
     def _validate_parameter_types(
-        parameters: dict,
+        parameters: dict[str, object],
         function: FunctionDefinition,
     ) -> None:
-        """
-        Validate parameter types.
-        """
-
+        """Validate every generated parameter type."""
         for parameter, value in parameters.items():
-
-            expected_type = (
-                function.parameters[parameter].type
-            )
+            expected_type = function.parameters[parameter].type
 
             Validator._validate_type(
                 parameter,
@@ -126,36 +93,15 @@ class Validator:
         value: object,
         expected_type: str,
     ) -> None:
-        """
-        Validate a single parameter type.
-        """
-
+        """Validate one value against its declared schema type."""
         if expected_type == "string":
-
             if not isinstance(value, str):
-
-                raise ValidationError(
-                    f"Parameter '{parameter}' "
-                    "must be a string."
-                )
+                raise ValidationError(f"Parameter '{parameter}' must be a string.")
 
         elif expected_type == "number":
-
-            if (
-                not isinstance(value, (int, float))
-                or isinstance(value, bool)
-            ):
-
-                raise ValidationError(
-                    f"Parameter '{parameter}' "
-                    "must be a number."
-                )
+            if not isinstance(value, (int, float)) or isinstance(value, bool):
+                raise ValidationError(f"Parameter '{parameter}' must be a number.")
 
         elif expected_type == "boolean":
-
             if not isinstance(value, bool):
-
-                raise ValidationError(
-                    f"Parameter '{parameter}' "
-                    "must be a boolean."
-                )
+                raise ValidationError(f"Parameter '{parameter}' must be a boolean.")

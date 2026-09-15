@@ -1,0 +1,21 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Generated output
+data/output/
+tests/data/test_output.json
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+

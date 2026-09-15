@@ -1,3 +1,1 @@
-"""
-Call Me Maybe package source initialization.
-"""
+"""Initialize the Call Me Maybe application package."""

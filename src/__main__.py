@@ -1,6 +1,6 @@
-"""
-Application entry point.
-"""
+"""Provide the command-line application entry point."""
+
+import sys
 
 from src.cli import parse_args
 from src.decoder import Decoder
@@ -18,10 +18,7 @@ def run(
     input_path: str,
     output_path: str,
 ) -> None:
-    """
-    Execute the complete pipeline.
-    """
-
+    """Execute the complete function-calling pipeline."""
     functions = Parser.load_functions(
         functions_path,
     )
@@ -46,13 +43,7 @@ def run(
         functions=functions,
     )
 
-    function_calls = [
-        FunctionCall(
-            prompt=r["prompt"],
-            name=r["name"],
-            parameters=r["parameters"]
-        ) for r in results
-    ]
+    function_calls = [FunctionCall.model_validate(result) for result in results]
 
     Validator.validate(
         results=function_calls,
@@ -65,13 +56,8 @@ def run(
     )
 
 
-import sys
-
 def main() -> None:
-    """
-    Application entry point.
-    """
-
+    """Parse arguments and run the application with graceful error reporting."""
     args = parse_args()
 
     try:

@@ -1,23 +1,32 @@
-"""
-Pydantic data models for function calling schema representation.
-"""
+"""Define strict Pydantic models for function-calling data."""
 
-from pydantic import BaseModel
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict
 
 
-class ParameterDefinition(BaseModel):
+SupportedType = Literal["string", "number", "boolean"]
+
+
+class StrictModel(BaseModel):
+    """Base model that rejects unexpected input fields."""
+
+    model_config = ConfigDict(extra="forbid")
+
+
+class ParameterDefinition(StrictModel):
     """Definition of a single parameter."""
 
-    type: str
+    type: SupportedType
 
 
-class ReturnDefinition(BaseModel):
+class ReturnDefinition(StrictModel):
     """Definition of the return type."""
 
-    type: str
+    type: SupportedType
 
 
-class FunctionDefinition(BaseModel):
+class FunctionDefinition(StrictModel):
     """Definition of a function, containing its parameters and return type."""
 
     name: str
@@ -26,13 +35,13 @@ class FunctionDefinition(BaseModel):
     returns: ReturnDefinition
 
 
-class PromptInput(BaseModel):
+class PromptInput(StrictModel):
     """Data model representing a prompt input query."""
 
     prompt: str
 
 
-class FunctionCall(BaseModel):
+class FunctionCall(StrictModel):
     """Data model representing a validated generated function call."""
 
     prompt: str

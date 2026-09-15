@@ -1,14 +1,19 @@
+"""Select a function through token-level constrained LLM decoding."""
+
 from src.models import FunctionDefinition
 
 
 from typing import TYPE_CHECKING
+
 if TYPE_CHECKING:
     from src.llm import LLM
 
 
 class Selector:
+    """Choose one supplied function using only LLM logits."""
 
     def __init__(self, llm: "LLM") -> None:
+        """Store the language-model wrapper used for selection."""
         self._llm = llm
 
     def _build_prompt(
@@ -16,12 +21,11 @@ class Selector:
         prompt: str,
         functions: list[FunctionDefinition],
     ) -> str:
-
+        """Build the natural-language context used for function selection."""
         lines = []
 
         lines.append("You are a function selector.")
-        lines.append(
-            "Choose exactly one function that best matches the user request.")
+        lines.append("Choose exactly one function that best matches the user request.")
         lines.append("Return ONLY the function name.")
         lines.append("")
 
@@ -29,7 +33,6 @@ class Selector:
         lines.append("")
 
         for function in functions:
-
             lines.append(f"Name: {function.name}")
             lines.append(f"Description: {function.description}")
 
@@ -39,9 +42,7 @@ class Selector:
                 parameters.append(f"{name}: {parameter.type}")
 
             if parameters:
-                lines.append(
-                    f"Parameters: {', '.join(parameters)}"
-                )
+                lines.append(f"Parameters: {', '.join(parameters)}")
 
             lines.append("")
 
@@ -56,7 +57,7 @@ class Selector:
         self,
         functions: list[FunctionDefinition],
     ) -> list[dict]:
-
+        """Encode every allowed function name into its token sequence."""
         tokenized_functions = []
 
         for function in functions:
@@ -74,15 +75,13 @@ class Selector:
         generated_ids: list[int],
         tokenized_functions: list[dict],
     ) -> set[int]:
-
+        """Return tokens that preserve at least one function-name prefix."""
         valid_tokens = set()
 
         for function in tokenized_functions:
-
             token_ids = function["token_ids"]
 
             if token_ids[: len(generated_ids)] == generated_ids:
-
                 if len(token_ids) > len(generated_ids):
                     valid_tokens.add(token_ids[len(generated_ids)])
 
@@ -93,12 +92,11 @@ class Selector:
         logits: list[float],
         valid_tokens: set[int],
     ) -> int:
-
+        """Return the highest-logit token among the allowed token IDs."""
         best_token = None
         best_logit = float("-inf")
 
         for token in valid_tokens:
-
             if logits[token] > best_logit:
                 best_logit = logits[token]
                 best_token = token
@@ -112,9 +110,8 @@ class Selector:
         generated_ids: list[int],
         tokenized_functions: list[dict],
     ) -> bool:
-
+        """Return whether generated IDs equal an allowed function name."""
         for function in tokenized_functions:
-
             if generated_ids == function["token_ids"]:
                 return True
 
@@ -125,23 +122,27 @@ class Selector:
         context: str,
         tokenized_functions: list[dict],
     ) -> str:
-
+        """Generate exactly one name from the supplied candidate functions."""
         input_ids = self._llm.encode(context)
         generated_ids: list[int] = []
 
         while True:
-
-            logits = self._llm.get_logits(input_ids)
-
             valid_tokens = self._get_valid_tokens(
                 generated_ids,
                 tokenized_functions,
             )
 
-            next_token = self._select_next_token(
-                logits,
-                valid_tokens,
-            )
+            if not valid_tokens:
+                raise ValueError("No function-name continuation is available.")
+
+            if len(valid_tokens) == 1:
+                next_token = next(iter(valid_tokens))
+            else:
+                logits = self._llm.get_logits(input_ids)
+                next_token = self._select_next_token(
+                    logits,
+                    valid_tokens,
+                )
 
             input_ids.append(next_token)
             generated_ids.append(next_token)
@@ -163,6 +164,9 @@ class Selector:
         prompt: str,
         functions: list[FunctionDefinition],
     ) -> FunctionDefinition:
+        """Use constrained LLM decoding to select the best matching function."""
+        if not functions:
+            raise ValueError("Function list is empty.")
 
         context = self._build_prompt(
             prompt,
@@ -179,10 +183,7 @@ class Selector:
         )
 
         for function in functions:
-
             if function.name == function_name:
                 return function
 
-        raise ValueError(
-            f"Function '{function_name}' not found."
-        )
+        raise ValueError(f"Function '{function_name}' not found.")

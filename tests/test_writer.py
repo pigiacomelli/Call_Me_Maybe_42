@@ -1,25 +1,32 @@
-import pytest
+"""Tests for JSON result writing."""
+
 import json
-import sys
 from pathlib import Path
 
-# Monkey-patch src.errors
-import src.errors
-class WriterError(Exception): pass
-src.errors.WriterError = WriterError
+import pytest
 
+from src.errors import WriterError
 from src.writer import Writer
 
-def test_writer_correct_write(tmp_path):
-    output_file = tmp_path / "output.json"
+
+def test_writer_creates_parent_and_writes_json(tmp_path: Path) -> None:
+    output_file = tmp_path / "nested" / "output.json"
     data = [{"prompt": "test", "name": "test_func", "parameters": {}}]
-    
+
     Writer.write(str(output_file), data)
-    
-    assert output_file.exists()
+
     content = json.loads(output_file.read_text(encoding="utf-8"))
     assert content == data
 
-def test_writer_nonexistent_directory():
-    with pytest.raises(WriterError):
-        Writer.write("/nonexistent/directory/path/output.json", [])
+
+def test_writer_wraps_operating_system_errors(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def fail_open(*args: object, **kwargs: object) -> None:
+        raise OSError("simulated write failure")
+
+    monkeypatch.setattr(Path, "open", fail_open)
+
+    with pytest.raises(WriterError, match="Failed to write output file"):
+        Writer.write(str(tmp_path / "output.json"), [])

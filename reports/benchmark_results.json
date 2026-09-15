@@ -1,0 +1,2141 @@
+{
+  "generated_at": "2026-09-14T23:08:59.937081+00:00",
+  "profile": "internal-100",
+  "model": "Qwen/Qwen3-0.6B",
+  "total_cases": 100,
+  "generated_cases": 100,
+  "elapsed_seconds": 424.366,
+  "performance_limit_seconds": null,
+  "within_performance_limit": null,
+  "metrics": {
+    "json_validity_percent": 100.0,
+    "function_accuracy_percent": 100.0,
+    "parameter_accuracy_percent": 100.0,
+    "schema_validity_percent": 100.0,
+    "exact_accuracy_percent": 100.0,
+    "passed": 100,
+    "failed": 0
+  },
+  "cases": [
+    {
+      "index": 1,
+      "prompt": "Greet Alice",
+      "expected_function": "fn_greet",
+      "expected_parameters": {
+        "name": "Alice"
+      },
+      "generated": {
+        "prompt": "Greet Alice",
+        "name": "fn_greet",
+        "parameters": {
+          "name": "Alice"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 2,
+      "prompt": "Greet Bob",
+      "expected_function": "fn_greet",
+      "expected_parameters": {
+        "name": "Bob"
+      },
+      "generated": {
+        "prompt": "Greet Bob",
+        "name": "fn_greet",
+        "parameters": {
+          "name": "Bob"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 3,
+      "prompt": "Greet Charlie",
+      "expected_function": "fn_greet",
+      "expected_parameters": {
+        "name": "Charlie"
+      },
+      "generated": {
+        "prompt": "Greet Charlie",
+        "name": "fn_greet",
+        "parameters": {
+          "name": "Charlie"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 4,
+      "prompt": "Greet Diana",
+      "expected_function": "fn_greet",
+      "expected_parameters": {
+        "name": "Diana"
+      },
+      "generated": {
+        "prompt": "Greet Diana",
+        "name": "fn_greet",
+        "parameters": {
+          "name": "Diana"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 5,
+      "prompt": "Greet Eve",
+      "expected_function": "fn_greet",
+      "expected_parameters": {
+        "name": "Eve"
+      },
+      "generated": {
+        "prompt": "Greet Eve",
+        "name": "fn_greet",
+        "parameters": {
+          "name": "Eve"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 6,
+      "prompt": "Greet Frank",
+      "expected_function": "fn_greet",
+      "expected_parameters": {
+        "name": "Frank"
+      },
+      "generated": {
+        "prompt": "Greet Frank",
+        "name": "fn_greet",
+        "parameters": {
+          "name": "Frank"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 7,
+      "prompt": "Greet Grace",
+      "expected_function": "fn_greet",
+      "expected_parameters": {
+        "name": "Grace"
+      },
+      "generated": {
+        "prompt": "Greet Grace",
+        "name": "fn_greet",
+        "parameters": {
+          "name": "Grace"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 8,
+      "prompt": "Greet Heidi",
+      "expected_function": "fn_greet",
+      "expected_parameters": {
+        "name": "Heidi"
+      },
+      "generated": {
+        "prompt": "Greet Heidi",
+        "name": "fn_greet",
+        "parameters": {
+          "name": "Heidi"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 9,
+      "prompt": "Greet Ivan",
+      "expected_function": "fn_greet",
+      "expected_parameters": {
+        "name": "Ivan"
+      },
+      "generated": {
+        "prompt": "Greet Ivan",
+        "name": "fn_greet",
+        "parameters": {
+          "name": "Ivan"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 10,
+      "prompt": "Greet Judy",
+      "expected_function": "fn_greet",
+      "expected_parameters": {
+        "name": "Judy"
+      },
+      "generated": {
+        "prompt": "Greet Judy",
+        "name": "fn_greet",
+        "parameters": {
+          "name": "Judy"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 11,
+      "prompt": "Greet Mallory",
+      "expected_function": "fn_greet",
+      "expected_parameters": {
+        "name": "Mallory"
+      },
+      "generated": {
+        "prompt": "Greet Mallory",
+        "name": "fn_greet",
+        "parameters": {
+          "name": "Mallory"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 12,
+      "prompt": "Greet Niaj",
+      "expected_function": "fn_greet",
+      "expected_parameters": {
+        "name": "Niaj"
+      },
+      "generated": {
+        "prompt": "Greet Niaj",
+        "name": "fn_greet",
+        "parameters": {
+          "name": "Niaj"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 13,
+      "prompt": "Greet Olivia",
+      "expected_function": "fn_greet",
+      "expected_parameters": {
+        "name": "Olivia"
+      },
+      "generated": {
+        "prompt": "Greet Olivia",
+        "name": "fn_greet",
+        "parameters": {
+          "name": "Olivia"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 14,
+      "prompt": "Greet Peggy",
+      "expected_function": "fn_greet",
+      "expected_parameters": {
+        "name": "Peggy"
+      },
+      "generated": {
+        "prompt": "Greet Peggy",
+        "name": "fn_greet",
+        "parameters": {
+          "name": "Peggy"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 15,
+      "prompt": "Greet Rupert",
+      "expected_function": "fn_greet",
+      "expected_parameters": {
+        "name": "Rupert"
+      },
+      "generated": {
+        "prompt": "Greet Rupert",
+        "name": "fn_greet",
+        "parameters": {
+          "name": "Rupert"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 16,
+      "prompt": "Greet Sybil",
+      "expected_function": "fn_greet",
+      "expected_parameters": {
+        "name": "Sybil"
+      },
+      "generated": {
+        "prompt": "Greet Sybil",
+        "name": "fn_greet",
+        "parameters": {
+          "name": "Sybil"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 17,
+      "prompt": "Greet Trent",
+      "expected_function": "fn_greet",
+      "expected_parameters": {
+        "name": "Trent"
+      },
+      "generated": {
+        "prompt": "Greet Trent",
+        "name": "fn_greet",
+        "parameters": {
+          "name": "Trent"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 18,
+      "prompt": "Greet Uma",
+      "expected_function": "fn_greet",
+      "expected_parameters": {
+        "name": "Uma"
+      },
+      "generated": {
+        "prompt": "Greet Uma",
+        "name": "fn_greet",
+        "parameters": {
+          "name": "Uma"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 19,
+      "prompt": "Greet Victor",
+      "expected_function": "fn_greet",
+      "expected_parameters": {
+        "name": "Victor"
+      },
+      "generated": {
+        "prompt": "Greet Victor",
+        "name": "fn_greet",
+        "parameters": {
+          "name": "Victor"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 20,
+      "prompt": "Greet Wendy",
+      "expected_function": "fn_greet",
+      "expected_parameters": {
+        "name": "Wendy"
+      },
+      "generated": {
+        "prompt": "Greet Wendy",
+        "name": "fn_greet",
+        "parameters": {
+          "name": "Wendy"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 21,
+      "prompt": "Add 2 and 3",
+      "expected_function": "fn_add_numbers",
+      "expected_parameters": {
+        "a": 2.0,
+        "b": 3.0
+      },
+      "generated": {
+        "prompt": "Add 2 and 3",
+        "name": "fn_add_numbers",
+        "parameters": {
+          "a": 2,
+          "b": 3
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 22,
+      "prompt": "Add 10 and 20",
+      "expected_function": "fn_add_numbers",
+      "expected_parameters": {
+        "a": 10.0,
+        "b": 20.0
+      },
+      "generated": {
+        "prompt": "Add 10 and 20",
+        "name": "fn_add_numbers",
+        "parameters": {
+          "a": 10,
+          "b": 20
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 23,
+      "prompt": "Add 265 and 345",
+      "expected_function": "fn_add_numbers",
+      "expected_parameters": {
+        "a": 265.0,
+        "b": 345.0
+      },
+      "generated": {
+        "prompt": "Add 265 and 345",
+        "name": "fn_add_numbers",
+        "parameters": {
+          "a": 265,
+          "b": 345
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 24,
+      "prompt": "Add -5 and 12",
+      "expected_function": "fn_add_numbers",
+      "expected_parameters": {
+        "a": -5.0,
+        "b": 12.0
+      },
+      "generated": {
+        "prompt": "Add -5 and 12",
+        "name": "fn_add_numbers",
+        "parameters": {
+          "a": -5,
+          "b": 12
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 25,
+      "prompt": "Add 3.5 and 2.5",
+      "expected_function": "fn_add_numbers",
+      "expected_parameters": {
+        "a": 3.5,
+        "b": 2.5
+      },
+      "generated": {
+        "prompt": "Add 3.5 and 2.5",
+        "name": "fn_add_numbers",
+        "parameters": {
+          "a": 3.5,
+          "b": 2.5
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 26,
+      "prompt": "Add 0 and 0",
+      "expected_function": "fn_add_numbers",
+      "expected_parameters": {
+        "a": 0.0,
+        "b": 0.0
+      },
+      "generated": {
+        "prompt": "Add 0 and 0",
+        "name": "fn_add_numbers",
+        "parameters": {
+          "a": 0,
+          "b": 0
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 27,
+      "prompt": "Add 999 and 1",
+      "expected_function": "fn_add_numbers",
+      "expected_parameters": {
+        "a": 999.0,
+        "b": 1.0
+      },
+      "generated": {
+        "prompt": "Add 999 and 1",
+        "name": "fn_add_numbers",
+        "parameters": {
+          "a": 999,
+          "b": 1
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 28,
+      "prompt": "Add 1000000 and 250000",
+      "expected_function": "fn_add_numbers",
+      "expected_parameters": {
+        "a": 1000000.0,
+        "b": 250000.0
+      },
+      "generated": {
+        "prompt": "Add 1000000 and 250000",
+        "name": "fn_add_numbers",
+        "parameters": {
+          "a": 1000000,
+          "b": 250000
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 29,
+      "prompt": "Add -20 and -22",
+      "expected_function": "fn_add_numbers",
+      "expected_parameters": {
+        "a": -20.0,
+        "b": -22.0
+      },
+      "generated": {
+        "prompt": "Add -20 and -22",
+        "name": "fn_add_numbers",
+        "parameters": {
+          "a": -20,
+          "b": -22
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 30,
+      "prompt": "Add 0.25 and 0.75",
+      "expected_function": "fn_add_numbers",
+      "expected_parameters": {
+        "a": 0.25,
+        "b": 0.75
+      },
+      "generated": {
+        "prompt": "Add 0.25 and 0.75",
+        "name": "fn_add_numbers",
+        "parameters": {
+          "a": 0.25,
+          "b": 0.75
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 31,
+      "prompt": "Add 42 and 58",
+      "expected_function": "fn_add_numbers",
+      "expected_parameters": {
+        "a": 42.0,
+        "b": 58.0
+      },
+      "generated": {
+        "prompt": "Add 42 and 58",
+        "name": "fn_add_numbers",
+        "parameters": {
+          "a": 42,
+          "b": 58
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 32,
+      "prompt": "Add 17 and 19",
+      "expected_function": "fn_add_numbers",
+      "expected_parameters": {
+        "a": 17.0,
+        "b": 19.0
+      },
+      "generated": {
+        "prompt": "Add 17 and 19",
+        "name": "fn_add_numbers",
+        "parameters": {
+          "a": 17,
+          "b": 19
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 33,
+      "prompt": "Add 1234 and 5678",
+      "expected_function": "fn_add_numbers",
+      "expected_parameters": {
+        "a": 1234.0,
+        "b": 5678.0
+      },
+      "generated": {
+        "prompt": "Add 1234 and 5678",
+        "name": "fn_add_numbers",
+        "parameters": {
+          "a": 1234,
+          "b": 5678
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 34,
+      "prompt": "Add -1.5 and 4.25",
+      "expected_function": "fn_add_numbers",
+      "expected_parameters": {
+        "a": -1.5,
+        "b": 4.25
+      },
+      "generated": {
+        "prompt": "Add -1.5 and 4.25",
+        "name": "fn_add_numbers",
+        "parameters": {
+          "a": -1.5,
+          "b": 4.25
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 35,
+      "prompt": "Add 81 and 9",
+      "expected_function": "fn_add_numbers",
+      "expected_parameters": {
+        "a": 81.0,
+        "b": 9.0
+      },
+      "generated": {
+        "prompt": "Add 81 and 9",
+        "name": "fn_add_numbers",
+        "parameters": {
+          "a": 81,
+          "b": 9
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 36,
+      "prompt": "Add 7.125 and 2.875",
+      "expected_function": "fn_add_numbers",
+      "expected_parameters": {
+        "a": 7.125,
+        "b": 2.875
+      },
+      "generated": {
+        "prompt": "Add 7.125 and 2.875",
+        "name": "fn_add_numbers",
+        "parameters": {
+          "a": 7.125,
+          "b": 2.875
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 37,
+      "prompt": "Add 500 and -125",
+      "expected_function": "fn_add_numbers",
+      "expected_parameters": {
+        "a": 500.0,
+        "b": -125.0
+      },
+      "generated": {
+        "prompt": "Add 500 and -125",
+        "name": "fn_add_numbers",
+        "parameters": {
+          "a": 500,
+          "b": -125
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 38,
+      "prompt": "Add 64 and 36",
+      "expected_function": "fn_add_numbers",
+      "expected_parameters": {
+        "a": 64.0,
+        "b": 36.0
+      },
+      "generated": {
+        "prompt": "Add 64 and 36",
+        "name": "fn_add_numbers",
+        "parameters": {
+          "a": 64,
+          "b": 36
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 39,
+      "prompt": "Add 100.5 and 99.5",
+      "expected_function": "fn_add_numbers",
+      "expected_parameters": {
+        "a": 100.5,
+        "b": 99.5
+      },
+      "generated": {
+        "prompt": "Add 100.5 and 99.5",
+        "name": "fn_add_numbers",
+        "parameters": {
+          "a": 100.5,
+          "b": 99.5
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 40,
+      "prompt": "Add -999 and 1000",
+      "expected_function": "fn_add_numbers",
+      "expected_parameters": {
+        "a": -999.0,
+        "b": 1000.0
+      },
+      "generated": {
+        "prompt": "Add -999 and 1000",
+        "name": "fn_add_numbers",
+        "parameters": {
+          "a": -999,
+          "b": 1000
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 41,
+      "prompt": "Calculate the square root of 0",
+      "expected_function": "fn_get_square_root",
+      "expected_parameters": {
+        "a": 0.0
+      },
+      "generated": {
+        "prompt": "Calculate the square root of 0",
+        "name": "fn_get_square_root",
+        "parameters": {
+          "a": 0
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 42,
+      "prompt": "Calculate the square root of 1",
+      "expected_function": "fn_get_square_root",
+      "expected_parameters": {
+        "a": 1.0
+      },
+      "generated": {
+        "prompt": "Calculate the square root of 1",
+        "name": "fn_get_square_root",
+        "parameters": {
+          "a": 1
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 43,
+      "prompt": "Calculate the square root of 2.25",
+      "expected_function": "fn_get_square_root",
+      "expected_parameters": {
+        "a": 2.25
+      },
+      "generated": {
+        "prompt": "Calculate the square root of 2.25",
+        "name": "fn_get_square_root",
+        "parameters": {
+          "a": 2.25
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 44,
+      "prompt": "Calculate the square root of 4",
+      "expected_function": "fn_get_square_root",
+      "expected_parameters": {
+        "a": 4.0
+      },
+      "generated": {
+        "prompt": "Calculate the square root of 4",
+        "name": "fn_get_square_root",
+        "parameters": {
+          "a": 4
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 45,
+      "prompt": "Calculate the square root of 9",
+      "expected_function": "fn_get_square_root",
+      "expected_parameters": {
+        "a": 9.0
+      },
+      "generated": {
+        "prompt": "Calculate the square root of 9",
+        "name": "fn_get_square_root",
+        "parameters": {
+          "a": 9
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 46,
+      "prompt": "Calculate the square root of 16",
+      "expected_function": "fn_get_square_root",
+      "expected_parameters": {
+        "a": 16.0
+      },
+      "generated": {
+        "prompt": "Calculate the square root of 16",
+        "name": "fn_get_square_root",
+        "parameters": {
+          "a": 16
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 47,
+      "prompt": "Calculate the square root of 25",
+      "expected_function": "fn_get_square_root",
+      "expected_parameters": {
+        "a": 25.0
+      },
+      "generated": {
+        "prompt": "Calculate the square root of 25",
+        "name": "fn_get_square_root",
+        "parameters": {
+          "a": 25
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 48,
+      "prompt": "Calculate the square root of 36",
+      "expected_function": "fn_get_square_root",
+      "expected_parameters": {
+        "a": 36.0
+      },
+      "generated": {
+        "prompt": "Calculate the square root of 36",
+        "name": "fn_get_square_root",
+        "parameters": {
+          "a": 36
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 49,
+      "prompt": "Calculate the square root of 49",
+      "expected_function": "fn_get_square_root",
+      "expected_parameters": {
+        "a": 49.0
+      },
+      "generated": {
+        "prompt": "Calculate the square root of 49",
+        "name": "fn_get_square_root",
+        "parameters": {
+          "a": 49
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 50,
+      "prompt": "Calculate the square root of 64",
+      "expected_function": "fn_get_square_root",
+      "expected_parameters": {
+        "a": 64.0
+      },
+      "generated": {
+        "prompt": "Calculate the square root of 64",
+        "name": "fn_get_square_root",
+        "parameters": {
+          "a": 64
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 51,
+      "prompt": "Calculate the square root of 81",
+      "expected_function": "fn_get_square_root",
+      "expected_parameters": {
+        "a": 81.0
+      },
+      "generated": {
+        "prompt": "Calculate the square root of 81",
+        "name": "fn_get_square_root",
+        "parameters": {
+          "a": 81
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 52,
+      "prompt": "Calculate the square root of 100",
+      "expected_function": "fn_get_square_root",
+      "expected_parameters": {
+        "a": 100.0
+      },
+      "generated": {
+        "prompt": "Calculate the square root of 100",
+        "name": "fn_get_square_root",
+        "parameters": {
+          "a": 100
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 53,
+      "prompt": "Calculate the square root of 121",
+      "expected_function": "fn_get_square_root",
+      "expected_parameters": {
+        "a": 121.0
+      },
+      "generated": {
+        "prompt": "Calculate the square root of 121",
+        "name": "fn_get_square_root",
+        "parameters": {
+          "a": 121
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 54,
+      "prompt": "Calculate the square root of 144",
+      "expected_function": "fn_get_square_root",
+      "expected_parameters": {
+        "a": 144.0
+      },
+      "generated": {
+        "prompt": "Calculate the square root of 144",
+        "name": "fn_get_square_root",
+        "parameters": {
+          "a": 144
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 55,
+      "prompt": "Calculate the square root of 169",
+      "expected_function": "fn_get_square_root",
+      "expected_parameters": {
+        "a": 169.0
+      },
+      "generated": {
+        "prompt": "Calculate the square root of 169",
+        "name": "fn_get_square_root",
+        "parameters": {
+          "a": 169
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 56,
+      "prompt": "Calculate the square root of 196",
+      "expected_function": "fn_get_square_root",
+      "expected_parameters": {
+        "a": 196.0
+      },
+      "generated": {
+        "prompt": "Calculate the square root of 196",
+        "name": "fn_get_square_root",
+        "parameters": {
+          "a": 196
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 57,
+      "prompt": "Calculate the square root of 225",
+      "expected_function": "fn_get_square_root",
+      "expected_parameters": {
+        "a": 225.0
+      },
+      "generated": {
+        "prompt": "Calculate the square root of 225",
+        "name": "fn_get_square_root",
+        "parameters": {
+          "a": 225
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 58,
+      "prompt": "Calculate the square root of 256",
+      "expected_function": "fn_get_square_root",
+      "expected_parameters": {
+        "a": 256.0
+      },
+      "generated": {
+        "prompt": "Calculate the square root of 256",
+        "name": "fn_get_square_root",
+        "parameters": {
+          "a": 256
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 59,
+      "prompt": "Calculate the square root of 625",
+      "expected_function": "fn_get_square_root",
+      "expected_parameters": {
+        "a": 625.0
+      },
+      "generated": {
+        "prompt": "Calculate the square root of 625",
+        "name": "fn_get_square_root",
+        "parameters": {
+          "a": 625
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 60,
+      "prompt": "Calculate the square root of 1024",
+      "expected_function": "fn_get_square_root",
+      "expected_parameters": {
+        "a": 1024.0
+      },
+      "generated": {
+        "prompt": "Calculate the square root of 1024",
+        "name": "fn_get_square_root",
+        "parameters": {
+          "a": 1024
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 61,
+      "prompt": "Reverse the string 'OpenAI'",
+      "expected_function": "fn_reverse_string",
+      "expected_parameters": {
+        "s": "OpenAI"
+      },
+      "generated": {
+        "prompt": "Reverse the string 'OpenAI'",
+        "name": "fn_reverse_string",
+        "parameters": {
+          "s": "OpenAI"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 62,
+      "prompt": "Reverse the string 'Python'",
+      "expected_function": "fn_reverse_string",
+      "expected_parameters": {
+        "s": "Python"
+      },
+      "generated": {
+        "prompt": "Reverse the string 'Python'",
+        "name": "fn_reverse_string",
+        "parameters": {
+          "s": "Python"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 63,
+      "prompt": "Reverse the string 'hello'",
+      "expected_function": "fn_reverse_string",
+      "expected_parameters": {
+        "s": "hello"
+      },
+      "generated": {
+        "prompt": "Reverse the string 'hello'",
+        "name": "fn_reverse_string",
+        "parameters": {
+          "s": "hello"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 64,
+      "prompt": "Reverse the string 'world'",
+      "expected_function": "fn_reverse_string",
+      "expected_parameters": {
+        "s": "world"
+      },
+      "generated": {
+        "prompt": "Reverse the string 'world'",
+        "name": "fn_reverse_string",
+        "parameters": {
+          "s": "world"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 65,
+      "prompt": "Reverse the string '123456789'",
+      "expected_function": "fn_reverse_string",
+      "expected_parameters": {
+        "s": "123456789"
+      },
+      "generated": {
+        "prompt": "Reverse the string '123456789'",
+        "name": "fn_reverse_string",
+        "parameters": {
+          "s": "123456789"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 66,
+      "prompt": "Reverse the string 'racecar'",
+      "expected_function": "fn_reverse_string",
+      "expected_parameters": {
+        "s": "racecar"
+      },
+      "generated": {
+        "prompt": "Reverse the string 'racecar'",
+        "name": "fn_reverse_string",
+        "parameters": {
+          "s": "racecar"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 67,
+      "prompt": "Reverse the string 'Hello, World!'",
+      "expected_function": "fn_reverse_string",
+      "expected_parameters": {
+        "s": "Hello, World!"
+      },
+      "generated": {
+        "prompt": "Reverse the string 'Hello, World!'",
+        "name": "fn_reverse_string",
+        "parameters": {
+          "s": "Hello, World!"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 68,
+      "prompt": "Reverse the string '42 Porto'",
+      "expected_function": "fn_reverse_string",
+      "expected_parameters": {
+        "s": "42 Porto"
+      },
+      "generated": {
+        "prompt": "Reverse the string '42 Porto'",
+        "name": "fn_reverse_string",
+        "parameters": {
+          "s": "42 Porto"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 69,
+      "prompt": "Reverse the string 'Call Me Maybe'",
+      "expected_function": "fn_reverse_string",
+      "expected_parameters": {
+        "s": "Call Me Maybe"
+      },
+      "generated": {
+        "prompt": "Reverse the string 'Call Me Maybe'",
+        "name": "fn_reverse_string",
+        "parameters": {
+          "s": "Call Me Maybe"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 70,
+      "prompt": "Reverse the string 'a b c'",
+      "expected_function": "fn_reverse_string",
+      "expected_parameters": {
+        "s": "a b c"
+      },
+      "generated": {
+        "prompt": "Reverse the string 'a b c'",
+        "name": "fn_reverse_string",
+        "parameters": {
+          "s": "a b c"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 71,
+      "prompt": "Reverse the string 'UPPERCASE'",
+      "expected_function": "fn_reverse_string",
+      "expected_parameters": {
+        "s": "UPPERCASE"
+      },
+      "generated": {
+        "prompt": "Reverse the string 'UPPERCASE'",
+        "name": "fn_reverse_string",
+        "parameters": {
+          "s": "UPPERCASE"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 72,
+      "prompt": "Reverse the string 'mixedCase'",
+      "expected_function": "fn_reverse_string",
+      "expected_parameters": {
+        "s": "mixedCase"
+      },
+      "generated": {
+        "prompt": "Reverse the string 'mixedCase'",
+        "name": "fn_reverse_string",
+        "parameters": {
+          "s": "mixedCase"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 73,
+      "prompt": "Reverse the string 'with-dashes'",
+      "expected_function": "fn_reverse_string",
+      "expected_parameters": {
+        "s": "with-dashes"
+      },
+      "generated": {
+        "prompt": "Reverse the string 'with-dashes'",
+        "name": "fn_reverse_string",
+        "parameters": {
+          "s": "with-dashes"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 74,
+      "prompt": "Reverse the string 'under_score'",
+      "expected_function": "fn_reverse_string",
+      "expected_parameters": {
+        "s": "under_score"
+      },
+      "generated": {
+        "prompt": "Reverse the string 'under_score'",
+        "name": "fn_reverse_string",
+        "parameters": {
+          "s": "under_score"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 75,
+      "prompt": "Reverse the string 'dots...'",
+      "expected_function": "fn_reverse_string",
+      "expected_parameters": {
+        "s": "dots..."
+      },
+      "generated": {
+        "prompt": "Reverse the string 'dots...'",
+        "name": "fn_reverse_string",
+        "parameters": {
+          "s": "dots..."
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 76,
+      "prompt": "Reverse the string 'Question?'",
+      "expected_function": "fn_reverse_string",
+      "expected_parameters": {
+        "s": "Question?"
+      },
+      "generated": {
+        "prompt": "Reverse the string 'Question?'",
+        "name": "fn_reverse_string",
+        "parameters": {
+          "s": "Question?"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 77,
+      "prompt": "Reverse the string 'Café'",
+      "expected_function": "fn_reverse_string",
+      "expected_parameters": {
+        "s": "Café"
+      },
+      "generated": {
+        "prompt": "Reverse the string 'Café'",
+        "name": "fn_reverse_string",
+        "parameters": {
+          "s": "Café"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 78,
+      "prompt": "Reverse the string 'two words'",
+      "expected_function": "fn_reverse_string",
+      "expected_parameters": {
+        "s": "two words"
+      },
+      "generated": {
+        "prompt": "Reverse the string 'two words'",
+        "name": "fn_reverse_string",
+        "parameters": {
+          "s": "two words"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 79,
+      "prompt": "Reverse the string ' leading'",
+      "expected_function": "fn_reverse_string",
+      "expected_parameters": {
+        "s": " leading"
+      },
+      "generated": {
+        "prompt": "Reverse the string ' leading'",
+        "name": "fn_reverse_string",
+        "parameters": {
+          "s": " leading"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 80,
+      "prompt": "Reverse the string 'trailing '",
+      "expected_function": "fn_reverse_string",
+      "expected_parameters": {
+        "s": "trailing "
+      },
+      "generated": {
+        "prompt": "Reverse the string 'trailing '",
+        "name": "fn_reverse_string",
+        "parameters": {
+          "s": "trailing "
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 81,
+      "prompt": "In 'abc123xyz456', replace regex '[0-9]' with 'X'",
+      "expected_function": "fn_substitute_string_with_regex",
+      "expected_parameters": {
+        "source_string": "abc123xyz456",
+        "regex": "[0-9]",
+        "replacement": "X"
+      },
+      "generated": {
+        "prompt": "In 'abc123xyz456', replace regex '[0-9]' with 'X'",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+          "source_string": "abc123xyz456",
+          "regex": "[0-9]",
+          "replacement": "X"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 82,
+      "prompt": "In 'hello world', replace regex ' ' with '_'",
+      "expected_function": "fn_substitute_string_with_regex",
+      "expected_parameters": {
+        "source_string": "hello world",
+        "regex": " ",
+        "replacement": "_"
+      },
+      "generated": {
+        "prompt": "In 'hello world', replace regex ' ' with '_'",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+          "source_string": "hello world",
+          "regex": " ",
+          "replacement": "_"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 83,
+      "prompt": "In 'Artificial Intelligence', replace regex '[aeiouAEIOU]' with '*'",
+      "expected_function": "fn_substitute_string_with_regex",
+      "expected_parameters": {
+        "source_string": "Artificial Intelligence",
+        "regex": "[aeiouAEIOU]",
+        "replacement": "*"
+      },
+      "generated": {
+        "prompt": "In 'Artificial Intelligence', replace regex '[aeiouAEIOU]' with '*'",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+          "source_string": "Artificial Intelligence",
+          "regex": "[aeiouAEIOU]",
+          "replacement": "*"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 84,
+      "prompt": "In 'cat cat cat', replace regex 'cat' with 'dog'",
+      "expected_function": "fn_substitute_string_with_regex",
+      "expected_parameters": {
+        "source_string": "cat cat cat",
+        "regex": "cat",
+        "replacement": "dog"
+      },
+      "generated": {
+        "prompt": "In 'cat cat cat', replace regex 'cat' with 'dog'",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+          "source_string": "cat cat cat",
+          "regex": "cat",
+          "replacement": "dog"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 85,
+      "prompt": "In 'foo foo baz foo', replace regex 'foo' with 'bar'",
+      "expected_function": "fn_substitute_string_with_regex",
+      "expected_parameters": {
+        "source_string": "foo foo baz foo",
+        "regex": "foo",
+        "replacement": "bar"
+      },
+      "generated": {
+        "prompt": "In 'foo foo baz foo', replace regex 'foo' with 'bar'",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+          "source_string": "foo foo baz foo",
+          "regex": "foo",
+          "replacement": "bar"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 86,
+      "prompt": "In 'Phone 123-456', replace regex '[0-9]' with '#'",
+      "expected_function": "fn_substitute_string_with_regex",
+      "expected_parameters": {
+        "source_string": "Phone 123-456",
+        "regex": "[0-9]",
+        "replacement": "#"
+      },
+      "generated": {
+        "prompt": "In 'Phone 123-456', replace regex '[0-9]' with '#'",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+          "source_string": "Phone 123-456",
+          "regex": "[0-9]",
+          "replacement": "#"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 87,
+      "prompt": "In 'Hello, world!', replace regex '[.,!]' with '.'",
+      "expected_function": "fn_substitute_string_with_regex",
+      "expected_parameters": {
+        "source_string": "Hello, world!",
+        "regex": "[.,!]",
+        "replacement": "."
+      },
+      "generated": {
+        "prompt": "In 'Hello, world!', replace regex '[.,!]' with '.'",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+          "source_string": "Hello, world!",
+          "regex": "[.,!]",
+          "replacement": "."
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 88,
+      "prompt": "In 'AAABBB', replace regex 'A+' with 'a'",
+      "expected_function": "fn_substitute_string_with_regex",
+      "expected_parameters": {
+        "source_string": "AAABBB",
+        "regex": "A+",
+        "replacement": "a"
+      },
+      "generated": {
+        "prompt": "In 'AAABBB', replace regex 'A+' with 'a'",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+          "source_string": "AAABBB",
+          "regex": "A+",
+          "replacement": "a"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 89,
+      "prompt": "In 'item-42', replace regex '^item-' with 'product-'",
+      "expected_function": "fn_substitute_string_with_regex",
+      "expected_parameters": {
+        "source_string": "item-42",
+        "regex": "^item-",
+        "replacement": "product-"
+      },
+      "generated": {
+        "prompt": "In 'item-42', replace regex '^item-' with 'product-'",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+          "source_string": "item-42",
+          "regex": "^item-",
+          "replacement": "product-"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 90,
+      "prompt": "In '2026-09-14', replace regex '-' with '/'",
+      "expected_function": "fn_substitute_string_with_regex",
+      "expected_parameters": {
+        "source_string": "2026-09-14",
+        "regex": "-",
+        "replacement": "/"
+      },
+      "generated": {
+        "prompt": "In '2026-09-14', replace regex '-' with '/'",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+          "source_string": "2026-09-14",
+          "regex": "-",
+          "replacement": "/"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 91,
+      "prompt": "In 'one two three', replace regex '\\s+' with '-'",
+      "expected_function": "fn_substitute_string_with_regex",
+      "expected_parameters": {
+        "source_string": "one two three",
+        "regex": "\\s+",
+        "replacement": "-"
+      },
+      "generated": {
+        "prompt": "In 'one two three', replace regex '\\s+' with '-'",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+          "source_string": "one two three",
+          "regex": "\\s+",
+          "replacement": "-"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 92,
+      "prompt": "In 'abcDEF', replace regex '[A-Z]' with 'x'",
+      "expected_function": "fn_substitute_string_with_regex",
+      "expected_parameters": {
+        "source_string": "abcDEF",
+        "regex": "[A-Z]",
+        "replacement": "x"
+      },
+      "generated": {
+        "prompt": "In 'abcDEF', replace regex '[A-Z]' with 'x'",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+          "source_string": "abcDEF",
+          "regex": "[A-Z]",
+          "replacement": "x"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 93,
+      "prompt": "In 'file.txt', replace regex '\\.txt$' with '.md'",
+      "expected_function": "fn_substitute_string_with_regex",
+      "expected_parameters": {
+        "source_string": "file.txt",
+        "regex": "\\.txt$",
+        "replacement": ".md"
+      },
+      "generated": {
+        "prompt": "In 'file.txt', replace regex '\\.txt$' with '.md'",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+          "source_string": "file.txt",
+          "regex": "\\.txt$",
+          "replacement": ".md"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 94,
+      "prompt": "In 'banana', replace regex 'a' with 'o'",
+      "expected_function": "fn_substitute_string_with_regex",
+      "expected_parameters": {
+        "source_string": "banana",
+        "regex": "a",
+        "replacement": "o"
+      },
+      "generated": {
+        "prompt": "In 'banana', replace regex 'a' with 'o'",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+          "source_string": "banana",
+          "regex": "a",
+          "replacement": "o"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 95,
+      "prompt": "In 'red green blue', replace regex 'green' with 'amber'",
+      "expected_function": "fn_substitute_string_with_regex",
+      "expected_parameters": {
+        "source_string": "red green blue",
+        "regex": "green",
+        "replacement": "amber"
+      },
+      "generated": {
+        "prompt": "In 'red green blue', replace regex 'green' with 'amber'",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+          "source_string": "red green blue",
+          "regex": "green",
+          "replacement": "amber"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 96,
+      "prompt": "In 'user@example.com', replace regex '@' with ' at '",
+      "expected_function": "fn_substitute_string_with_regex",
+      "expected_parameters": {
+        "source_string": "user@example.com",
+        "regex": "@",
+        "replacement": " at "
+      },
+      "generated": {
+        "prompt": "In 'user@example.com', replace regex '@' with ' at '",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+          "source_string": "user@example.com",
+          "regex": "@",
+          "replacement": " at "
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 97,
+      "prompt": "In '001122', replace regex '0+' with 'zero'",
+      "expected_function": "fn_substitute_string_with_regex",
+      "expected_parameters": {
+        "source_string": "001122",
+        "regex": "0+",
+        "replacement": "zero"
+      },
+      "generated": {
+        "prompt": "In '001122', replace regex '0+' with 'zero'",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+          "source_string": "001122",
+          "regex": "0+",
+          "replacement": "zero"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 98,
+      "prompt": "In 'path/to/file', replace regex '/' with '::'",
+      "expected_function": "fn_substitute_string_with_regex",
+      "expected_parameters": {
+        "source_string": "path/to/file",
+        "regex": "/",
+        "replacement": "::"
+      },
+      "generated": {
+        "prompt": "In 'path/to/file', replace regex '/' with '::'",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+          "source_string": "path/to/file",
+          "regex": "/",
+          "replacement": "::"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 99,
+      "prompt": "In 'yes YES Yes', replace regex '(?i)yes' with 'no'",
+      "expected_function": "fn_substitute_string_with_regex",
+      "expected_parameters": {
+        "source_string": "yes YES Yes",
+        "regex": "(?i)yes",
+        "replacement": "no"
+      },
+      "generated": {
+        "prompt": "In 'yes YES Yes', replace regex '(?i)yes' with 'no'",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+          "source_string": "yes YES Yes",
+          "regex": "(?i)yes",
+          "replacement": "no"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    },
+    {
+      "index": 100,
+      "prompt": "In 'a---b', replace regex '-+' with '-'",
+      "expected_function": "fn_substitute_string_with_regex",
+      "expected_parameters": {
+        "source_string": "a---b",
+        "regex": "-+",
+        "replacement": "-"
+      },
+      "generated": {
+        "prompt": "In 'a---b', replace regex '-+' with '-'",
+        "name": "fn_substitute_string_with_regex",
+        "parameters": {
+          "source_string": "a---b",
+          "regex": "-+",
+          "replacement": "-"
+        }
+      },
+      "json_valid": true,
+      "function_match": true,
+      "parameter_match": true,
+      "schema_valid": true,
+      "passed": true
+    }
+  ]
+}

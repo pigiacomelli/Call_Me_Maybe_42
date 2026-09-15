@@ -1,3 +1,5 @@
+"""Define the common interface for constrained value decoders."""
+
 from abc import ABC, abstractmethod
 from typing import Any
 
@@ -7,6 +9,7 @@ class ValueDecoder(ABC):
 
     @abstractmethod
     def reset(self) -> None:
+        """Reset the decoder to its initial state."""
         ...
 
     @abstractmethod
@@ -14,9 +17,7 @@ class ValueDecoder(ABC):
         self,
         vocabulary: dict[int, str],
     ) -> set[int]:
-        """
-        Return every token that can legally be generated next.
-        """
+        """Return every token that can legally be generated next."""
 
     @abstractmethod
     def consume(
@@ -24,33 +25,26 @@ class ValueDecoder(ABC):
         token_id: int,
         token_text: str,
     ) -> None:
-        """
-        Consume one generated token.
-        """
+        """Consume one generated token."""
+
     @abstractmethod
     def current_text(self) -> str:
-        """
-        Return the text generated so far.
-        """
+        """Return the text generated so far."""
+
     @abstractmethod
     def can_finalize(self) -> bool:
-        """
-        Return True if the decoder is in a valid state to be finalized.
-        """
+        """Return whether the current state may be finalized."""
 
     @abstractmethod
     def finalize(self) -> None:
-        """
-        Mark the generation as finished.
-        """
+        """Mark a complete generated value as finished."""
 
     @abstractmethod
     def finished(self) -> bool:
-        """
-        Return True ONLY if finalize() has been called.
-        """
+        """Return whether finalization has completed."""
         ...
 
     @abstractmethod
     def value(self) -> Any:
+        """Return the finalized Python value."""
         ...

@@ -1,232 +1,762 @@
 [
-    {
-        "prompt": "Greet Alice",
-        "expected_function": "fn_greet",
-        "expected_parameters": {
-            "name": "Alice"
-        }
-    },
-    {
-        "prompt": "Greet Bob",
-        "expected_function": "fn_greet",
-        "expected_parameters": {
-            "name": "Bob"
-        }
-    },
-    {
-        "prompt": "Greet Charlie",
-        "expected_function": "fn_greet",
-        "expected_parameters": {
-            "name": "Charlie"
-        }
-    },
-    {
-        "prompt": "Greet Mallory",
-        "expected_function": "fn_greet",
-        "expected_parameters": {
-            "name": "Mallory"
-        }
-    },
-    {
-        "prompt": "Greet Eve",
-        "expected_function": "fn_greet",
-        "expected_parameters": {
-            "name": "Eve"
-        }
-    },
-    {
-        "prompt": "Greet Oscar",
-        "expected_function": "fn_greet",
-        "expected_parameters": {
-            "name": "Oscar"
-        }
-    },
-    {
-        "prompt": "What is the sum of 10 and 20?",
-        "expected_function": "fn_add_numbers",
-        "expected_parameters": {
-            "a": 10.0,
-            "b": 20.0
-        }
-    },
-    {
-        "prompt": "Add 999 and 1",
-        "expected_function": "fn_add_numbers",
-        "expected_parameters": {
-            "a": 999.0,
-            "b": 1.0
-        }
-    },
-    {
-        "prompt": "Calculate the sum of 45 and 78",
-        "expected_function": "fn_add_numbers",
-        "expected_parameters": {
-            "a": 45.0,
-            "b": 78.0
-        }
-    },
-    {
-        "prompt": "What is the sum of -5 and 12?",
-        "expected_function": "fn_add_numbers",
-        "expected_parameters": {
-            "a": -5.0,
-            "b": 12.0
-        }
-    },
-    {
-        "prompt": "Add 3.5 and 2.5",
-        "expected_function": "fn_add_numbers",
-        "expected_parameters": {
-            "a": 3.5,
-            "b": 2.5
-        }
-    },
-    {
-        "prompt": "What is the sum of 1000000 and 250000?",
-        "expected_function": "fn_add_numbers",
-        "expected_parameters": {
-            "a": 1000000.0,
-            "b": 250000.0
-        }
-    },
-    {
-        "prompt": "What is the square root of 25?",
-        "expected_function": "fn_get_square_root",
-        "expected_parameters": {
-            "a": 25.0
-        }
-    },
-    {
-        "prompt": "Calculate the square root of 256",
-        "expected_function": "fn_get_square_root",
-        "expected_parameters": {
-            "a": 256.0
-        }
-    },
-    {
-        "prompt": "Find the square root of 1024",
-        "expected_function": "fn_get_square_root",
-        "expected_parameters": {
-            "a": 1024.0
-        }
-    },
-    {
-        "prompt": "What is the square root of 0?",
-        "expected_function": "fn_get_square_root",
-        "expected_parameters": {
-            "a": 0.0
-        }
-    },
-    {
-        "prompt": "Calculate the square root of 2.25",
-        "expected_function": "fn_get_square_root",
-        "expected_parameters": {
-            "a": 2.25
-        }
-    },
-    {
-        "prompt": "Replace all digits in 'abc123xyz456' with X",
-        "expected_function": "fn_substitute_string_with_regex",
-        "expected_parameters": {
-            "source_string": "abc123xyz456",
-            "regex": "[0-9]",
-            "replacement": "X"
-        }
-    },
-    {
-        "prompt": "Replace all spaces in 'hello world from python' with _",
-        "expected_function": "fn_substitute_string_with_regex",
-        "expected_parameters": {
-            "source_string": "hello world from python",
-            "regex": " ",
-            "replacement": "_"
-        }
-    },
-    {
-        "prompt": "Replace all vowels in 'Artificial Intelligence' with *",
-        "expected_function": "fn_substitute_string_with_regex",
-        "expected_parameters": {
-            "source_string": "Artificial Intelligence",
-            "regex": "[aeiouAEIOU]",
-            "replacement": "*"
-        }
-    },
-    {
-        "prompt": "Substitute all occurrences of 'cat' with 'dog' in the string 'cat cat cat'",
-        "expected_function": "fn_substitute_string_with_regex",
-        "expected_parameters": {
-            "source_string": "cat cat cat",
-            "regex": "cat",
-            "replacement": "dog"
-        }
-    },
-    {
-        "prompt": "Substitute all occurrences of 'foo' with 'bar' in the string 'foo foo baz foo'",
-        "expected_function": "fn_substitute_string_with_regex",
-        "expected_parameters": {
-            "source_string": "foo foo baz foo",
-            "regex": "foo",
-            "replacement": "bar"
-        }
-    },
-    {
-        "prompt": "Substitute all occurrences of '[0-9]' with '#' in the string 'Phone 123-456'",
-        "expected_function": "fn_substitute_string_with_regex",
-        "expected_parameters": {
-            "source_string": "Phone 123-456",
-            "regex": "[0-9]",
-            "replacement": "#"
-        }
-    },
-    {
-        "prompt": "Replace all punctuation in 'Hello, world! How are you?' with '.'",
-        "expected_function": "fn_substitute_string_with_regex",
-        "expected_parameters": {
-            "source_string": "Hello, world! How are you?",
-            "regex": "[.,!?]",
-            "replacement": "."
-        }
-    },
-    {
-        "prompt": "Reverse the string 'OpenAI'",
-        "expected_function": "fn_reverse_string",
-        "expected_parameters": {
-            "s": "OpenAI"
-        }
-    },
-    {
-        "prompt": "Reverse the string 'Python'",
-        "expected_function": "fn_reverse_string",
-        "expected_parameters": {
-            "s": "Python"
-        }
-    },
-    {
-        "prompt": "Reverse the string '123456789'",
-        "expected_function": "fn_reverse_string",
-        "expected_parameters": {
-            "s": "123456789"
-        }
-    },
-    {
-        "prompt": "Reverse the string 'racecar'",
-        "expected_function": "fn_reverse_string",
-        "expected_parameters": {
-            "s": "racecar"
-        }
-    },
-    {
-        "prompt": "Reverse the string 'Hello, World!'",
-        "expected_function": "fn_reverse_string",
-        "expected_parameters": {
-            "s": "Hello, World!"
-        }
-    },
-    {
-        "prompt": "Reverse the string '42 Porto'",
-        "expected_function": "fn_reverse_string",
-        "expected_parameters": {
-            "s": "42 Porto"
-        }
+  {
+    "prompt": "Greet Alice",
+    "expected_function": "fn_greet",
+    "expected_parameters": {
+      "name": "Alice"
     }
+  },
+  {
+    "prompt": "Greet Bob",
+    "expected_function": "fn_greet",
+    "expected_parameters": {
+      "name": "Bob"
+    }
+  },
+  {
+    "prompt": "Greet Charlie",
+    "expected_function": "fn_greet",
+    "expected_parameters": {
+      "name": "Charlie"
+    }
+  },
+  {
+    "prompt": "Greet Diana",
+    "expected_function": "fn_greet",
+    "expected_parameters": {
+      "name": "Diana"
+    }
+  },
+  {
+    "prompt": "Greet Eve",
+    "expected_function": "fn_greet",
+    "expected_parameters": {
+      "name": "Eve"
+    }
+  },
+  {
+    "prompt": "Greet Frank",
+    "expected_function": "fn_greet",
+    "expected_parameters": {
+      "name": "Frank"
+    }
+  },
+  {
+    "prompt": "Greet Grace",
+    "expected_function": "fn_greet",
+    "expected_parameters": {
+      "name": "Grace"
+    }
+  },
+  {
+    "prompt": "Greet Heidi",
+    "expected_function": "fn_greet",
+    "expected_parameters": {
+      "name": "Heidi"
+    }
+  },
+  {
+    "prompt": "Greet Ivan",
+    "expected_function": "fn_greet",
+    "expected_parameters": {
+      "name": "Ivan"
+    }
+  },
+  {
+    "prompt": "Greet Judy",
+    "expected_function": "fn_greet",
+    "expected_parameters": {
+      "name": "Judy"
+    }
+  },
+  {
+    "prompt": "Greet Mallory",
+    "expected_function": "fn_greet",
+    "expected_parameters": {
+      "name": "Mallory"
+    }
+  },
+  {
+    "prompt": "Greet Niaj",
+    "expected_function": "fn_greet",
+    "expected_parameters": {
+      "name": "Niaj"
+    }
+  },
+  {
+    "prompt": "Greet Olivia",
+    "expected_function": "fn_greet",
+    "expected_parameters": {
+      "name": "Olivia"
+    }
+  },
+  {
+    "prompt": "Greet Peggy",
+    "expected_function": "fn_greet",
+    "expected_parameters": {
+      "name": "Peggy"
+    }
+  },
+  {
+    "prompt": "Greet Rupert",
+    "expected_function": "fn_greet",
+    "expected_parameters": {
+      "name": "Rupert"
+    }
+  },
+  {
+    "prompt": "Greet Sybil",
+    "expected_function": "fn_greet",
+    "expected_parameters": {
+      "name": "Sybil"
+    }
+  },
+  {
+    "prompt": "Greet Trent",
+    "expected_function": "fn_greet",
+    "expected_parameters": {
+      "name": "Trent"
+    }
+  },
+  {
+    "prompt": "Greet Uma",
+    "expected_function": "fn_greet",
+    "expected_parameters": {
+      "name": "Uma"
+    }
+  },
+  {
+    "prompt": "Greet Victor",
+    "expected_function": "fn_greet",
+    "expected_parameters": {
+      "name": "Victor"
+    }
+  },
+  {
+    "prompt": "Greet Wendy",
+    "expected_function": "fn_greet",
+    "expected_parameters": {
+      "name": "Wendy"
+    }
+  },
+  {
+    "prompt": "Add 2 and 3",
+    "expected_function": "fn_add_numbers",
+    "expected_parameters": {
+      "a": 2.0,
+      "b": 3.0
+    }
+  },
+  {
+    "prompt": "Add 10 and 20",
+    "expected_function": "fn_add_numbers",
+    "expected_parameters": {
+      "a": 10.0,
+      "b": 20.0
+    }
+  },
+  {
+    "prompt": "Add 265 and 345",
+    "expected_function": "fn_add_numbers",
+    "expected_parameters": {
+      "a": 265.0,
+      "b": 345.0
+    }
+  },
+  {
+    "prompt": "Add -5 and 12",
+    "expected_function": "fn_add_numbers",
+    "expected_parameters": {
+      "a": -5.0,
+      "b": 12.0
+    }
+  },
+  {
+    "prompt": "Add 3.5 and 2.5",
+    "expected_function": "fn_add_numbers",
+    "expected_parameters": {
+      "a": 3.5,
+      "b": 2.5
+    }
+  },
+  {
+    "prompt": "Add 0 and 0",
+    "expected_function": "fn_add_numbers",
+    "expected_parameters": {
+      "a": 0.0,
+      "b": 0.0
+    }
+  },
+  {
+    "prompt": "Add 999 and 1",
+    "expected_function": "fn_add_numbers",
+    "expected_parameters": {
+      "a": 999.0,
+      "b": 1.0
+    }
+  },
+  {
+    "prompt": "Add 1000000 and 250000",
+    "expected_function": "fn_add_numbers",
+    "expected_parameters": {
+      "a": 1000000.0,
+      "b": 250000.0
+    }
+  },
+  {
+    "prompt": "Add -20 and -22",
+    "expected_function": "fn_add_numbers",
+    "expected_parameters": {
+      "a": -20.0,
+      "b": -22.0
+    }
+  },
+  {
+    "prompt": "Add 0.25 and 0.75",
+    "expected_function": "fn_add_numbers",
+    "expected_parameters": {
+      "a": 0.25,
+      "b": 0.75
+    }
+  },
+  {
+    "prompt": "Add 42 and 58",
+    "expected_function": "fn_add_numbers",
+    "expected_parameters": {
+      "a": 42.0,
+      "b": 58.0
+    }
+  },
+  {
+    "prompt": "Add 17 and 19",
+    "expected_function": "fn_add_numbers",
+    "expected_parameters": {
+      "a": 17.0,
+      "b": 19.0
+    }
+  },
+  {
+    "prompt": "Add 1234 and 5678",
+    "expected_function": "fn_add_numbers",
+    "expected_parameters": {
+      "a": 1234.0,
+      "b": 5678.0
+    }
+  },
+  {
+    "prompt": "Add -1.5 and 4.25",
+    "expected_function": "fn_add_numbers",
+    "expected_parameters": {
+      "a": -1.5,
+      "b": 4.25
+    }
+  },
+  {
+    "prompt": "Add 81 and 9",
+    "expected_function": "fn_add_numbers",
+    "expected_parameters": {
+      "a": 81.0,
+      "b": 9.0
+    }
+  },
+  {
+    "prompt": "Add 7.125 and 2.875",
+    "expected_function": "fn_add_numbers",
+    "expected_parameters": {
+      "a": 7.125,
+      "b": 2.875
+    }
+  },
+  {
+    "prompt": "Add 500 and -125",
+    "expected_function": "fn_add_numbers",
+    "expected_parameters": {
+      "a": 500.0,
+      "b": -125.0
+    }
+  },
+  {
+    "prompt": "Add 64 and 36",
+    "expected_function": "fn_add_numbers",
+    "expected_parameters": {
+      "a": 64.0,
+      "b": 36.0
+    }
+  },
+  {
+    "prompt": "Add 100.5 and 99.5",
+    "expected_function": "fn_add_numbers",
+    "expected_parameters": {
+      "a": 100.5,
+      "b": 99.5
+    }
+  },
+  {
+    "prompt": "Add -999 and 1000",
+    "expected_function": "fn_add_numbers",
+    "expected_parameters": {
+      "a": -999.0,
+      "b": 1000.0
+    }
+  },
+  {
+    "prompt": "Calculate the square root of 0",
+    "expected_function": "fn_get_square_root",
+    "expected_parameters": {
+      "a": 0.0
+    }
+  },
+  {
+    "prompt": "Calculate the square root of 1",
+    "expected_function": "fn_get_square_root",
+    "expected_parameters": {
+      "a": 1.0
+    }
+  },
+  {
+    "prompt": "Calculate the square root of 2.25",
+    "expected_function": "fn_get_square_root",
+    "expected_parameters": {
+      "a": 2.25
+    }
+  },
+  {
+    "prompt": "Calculate the square root of 4",
+    "expected_function": "fn_get_square_root",
+    "expected_parameters": {
+      "a": 4.0
+    }
+  },
+  {
+    "prompt": "Calculate the square root of 9",
+    "expected_function": "fn_get_square_root",
+    "expected_parameters": {
+      "a": 9.0
+    }
+  },
+  {
+    "prompt": "Calculate the square root of 16",
+    "expected_function": "fn_get_square_root",
+    "expected_parameters": {
+      "a": 16.0
+    }
+  },
+  {
+    "prompt": "Calculate the square root of 25",
+    "expected_function": "fn_get_square_root",
+    "expected_parameters": {
+      "a": 25.0
+    }
+  },
+  {
+    "prompt": "Calculate the square root of 36",
+    "expected_function": "fn_get_square_root",
+    "expected_parameters": {
+      "a": 36.0
+    }
+  },
+  {
+    "prompt": "Calculate the square root of 49",
+    "expected_function": "fn_get_square_root",
+    "expected_parameters": {
+      "a": 49.0
+    }
+  },
+  {
+    "prompt": "Calculate the square root of 64",
+    "expected_function": "fn_get_square_root",
+    "expected_parameters": {
+      "a": 64.0
+    }
+  },
+  {
+    "prompt": "Calculate the square root of 81",
+    "expected_function": "fn_get_square_root",
+    "expected_parameters": {
+      "a": 81.0
+    }
+  },
+  {
+    "prompt": "Calculate the square root of 100",
+    "expected_function": "fn_get_square_root",
+    "expected_parameters": {
+      "a": 100.0
+    }
+  },
+  {
+    "prompt": "Calculate the square root of 121",
+    "expected_function": "fn_get_square_root",
+    "expected_parameters": {
+      "a": 121.0
+    }
+  },
+  {
+    "prompt": "Calculate the square root of 144",
+    "expected_function": "fn_get_square_root",
+    "expected_parameters": {
+      "a": 144.0
+    }
+  },
+  {
+    "prompt": "Calculate the square root of 169",
+    "expected_function": "fn_get_square_root",
+    "expected_parameters": {
+      "a": 169.0
+    }
+  },
+  {
+    "prompt": "Calculate the square root of 196",
+    "expected_function": "fn_get_square_root",
+    "expected_parameters": {
+      "a": 196.0
+    }
+  },
+  {
+    "prompt": "Calculate the square root of 225",
+    "expected_function": "fn_get_square_root",
+    "expected_parameters": {
+      "a": 225.0
+    }
+  },
+  {
+    "prompt": "Calculate the square root of 256",
+    "expected_function": "fn_get_square_root",
+    "expected_parameters": {
+      "a": 256.0
+    }
+  },
+  {
+    "prompt": "Calculate the square root of 625",
+    "expected_function": "fn_get_square_root",
+    "expected_parameters": {
+      "a": 625.0
+    }
+  },
+  {
+    "prompt": "Calculate the square root of 1024",
+    "expected_function": "fn_get_square_root",
+    "expected_parameters": {
+      "a": 1024.0
+    }
+  },
+  {
+    "prompt": "Reverse the string 'OpenAI'",
+    "expected_function": "fn_reverse_string",
+    "expected_parameters": {
+      "s": "OpenAI"
+    }
+  },
+  {
+    "prompt": "Reverse the string 'Python'",
+    "expected_function": "fn_reverse_string",
+    "expected_parameters": {
+      "s": "Python"
+    }
+  },
+  {
+    "prompt": "Reverse the string 'hello'",
+    "expected_function": "fn_reverse_string",
+    "expected_parameters": {
+      "s": "hello"
+    }
+  },
+  {
+    "prompt": "Reverse the string 'world'",
+    "expected_function": "fn_reverse_string",
+    "expected_parameters": {
+      "s": "world"
+    }
+  },
+  {
+    "prompt": "Reverse the string '123456789'",
+    "expected_function": "fn_reverse_string",
+    "expected_parameters": {
+      "s": "123456789"
+    }
+  },
+  {
+    "prompt": "Reverse the string 'racecar'",
+    "expected_function": "fn_reverse_string",
+    "expected_parameters": {
+      "s": "racecar"
+    }
+  },
+  {
+    "prompt": "Reverse the string 'Hello, World!'",
+    "expected_function": "fn_reverse_string",
+    "expected_parameters": {
+      "s": "Hello, World!"
+    }
+  },
+  {
+    "prompt": "Reverse the string '42 Porto'",
+    "expected_function": "fn_reverse_string",
+    "expected_parameters": {
+      "s": "42 Porto"
+    }
+  },
+  {
+    "prompt": "Reverse the string 'Call Me Maybe'",
+    "expected_function": "fn_reverse_string",
+    "expected_parameters": {
+      "s": "Call Me Maybe"
+    }
+  },
+  {
+    "prompt": "Reverse the string 'a b c'",
+    "expected_function": "fn_reverse_string",
+    "expected_parameters": {
+      "s": "a b c"
+    }
+  },
+  {
+    "prompt": "Reverse the string 'UPPERCASE'",
+    "expected_function": "fn_reverse_string",
+    "expected_parameters": {
+      "s": "UPPERCASE"
+    }
+  },
+  {
+    "prompt": "Reverse the string 'mixedCase'",
+    "expected_function": "fn_reverse_string",
+    "expected_parameters": {
+      "s": "mixedCase"
+    }
+  },
+  {
+    "prompt": "Reverse the string 'with-dashes'",
+    "expected_function": "fn_reverse_string",
+    "expected_parameters": {
+      "s": "with-dashes"
+    }
+  },
+  {
+    "prompt": "Reverse the string 'under_score'",
+    "expected_function": "fn_reverse_string",
+    "expected_parameters": {
+      "s": "under_score"
+    }
+  },
+  {
+    "prompt": "Reverse the string 'dots...'",
+    "expected_function": "fn_reverse_string",
+    "expected_parameters": {
+      "s": "dots..."
+    }
+  },
+  {
+    "prompt": "Reverse the string 'Question?'",
+    "expected_function": "fn_reverse_string",
+    "expected_parameters": {
+      "s": "Question?"
+    }
+  },
+  {
+    "prompt": "Reverse the string 'Café'",
+    "expected_function": "fn_reverse_string",
+    "expected_parameters": {
+      "s": "Café"
+    }
+  },
+  {
+    "prompt": "Reverse the string 'two words'",
+    "expected_function": "fn_reverse_string",
+    "expected_parameters": {
+      "s": "two words"
+    }
+  },
+  {
+    "prompt": "Reverse the string ' leading'",
+    "expected_function": "fn_reverse_string",
+    "expected_parameters": {
+      "s": " leading"
+    }
+  },
+  {
+    "prompt": "Reverse the string 'trailing '",
+    "expected_function": "fn_reverse_string",
+    "expected_parameters": {
+      "s": "trailing "
+    }
+  },
+  {
+    "prompt": "In 'abc123xyz456', replace regex '[0-9]' with 'X'",
+    "expected_function": "fn_substitute_string_with_regex",
+    "expected_parameters": {
+      "source_string": "abc123xyz456",
+      "regex": "[0-9]",
+      "replacement": "X"
+    }
+  },
+  {
+    "prompt": "In 'hello world', replace regex ' ' with '_'",
+    "expected_function": "fn_substitute_string_with_regex",
+    "expected_parameters": {
+      "source_string": "hello world",
+      "regex": " ",
+      "replacement": "_"
+    }
+  },
+  {
+    "prompt": "In 'Artificial Intelligence', replace regex '[aeiouAEIOU]' with '*'",
+    "expected_function": "fn_substitute_string_with_regex",
+    "expected_parameters": {
+      "source_string": "Artificial Intelligence",
+      "regex": "[aeiouAEIOU]",
+      "replacement": "*"
+    }
+  },
+  {
+    "prompt": "In 'cat cat cat', replace regex 'cat' with 'dog'",
+    "expected_function": "fn_substitute_string_with_regex",
+    "expected_parameters": {
+      "source_string": "cat cat cat",
+      "regex": "cat",
+      "replacement": "dog"
+    }
+  },
+  {
+    "prompt": "In 'foo foo baz foo', replace regex 'foo' with 'bar'",
+    "expected_function": "fn_substitute_string_with_regex",
+    "expected_parameters": {
+      "source_string": "foo foo baz foo",
+      "regex": "foo",
+      "replacement": "bar"
+    }
+  },
+  {
+    "prompt": "In 'Phone 123-456', replace regex '[0-9]' with '#'",
+    "expected_function": "fn_substitute_string_with_regex",
+    "expected_parameters": {
+      "source_string": "Phone 123-456",
+      "regex": "[0-9]",
+      "replacement": "#"
+    }
+  },
+  {
+    "prompt": "In 'Hello, world!', replace regex '[.,!]' with '.'",
+    "expected_function": "fn_substitute_string_with_regex",
+    "expected_parameters": {
+      "source_string": "Hello, world!",
+      "regex": "[.,!]",
+      "replacement": "."
+    }
+  },
+  {
+    "prompt": "In 'AAABBB', replace regex 'A+' with 'a'",
+    "expected_function": "fn_substitute_string_with_regex",
+    "expected_parameters": {
+      "source_string": "AAABBB",
+      "regex": "A+",
+      "replacement": "a"
+    }
+  },
+  {
+    "prompt": "In 'item-42', replace regex '^item-' with 'product-'",
+    "expected_function": "fn_substitute_string_with_regex",
+    "expected_parameters": {
+      "source_string": "item-42",
+      "regex": "^item-",
+      "replacement": "product-"
+    }
+  },
+  {
+    "prompt": "In '2026-09-14', replace regex '-' with '/'",
+    "expected_function": "fn_substitute_string_with_regex",
+    "expected_parameters": {
+      "source_string": "2026-09-14",
+      "regex": "-",
+      "replacement": "/"
+    }
+  },
+  {
+    "prompt": "In 'one two three', replace regex '\\s+' with '-'",
+    "expected_function": "fn_substitute_string_with_regex",
+    "expected_parameters": {
+      "source_string": "one two three",
+      "regex": "\\s+",
+      "replacement": "-"
+    }
+  },
+  {
+    "prompt": "In 'abcDEF', replace regex '[A-Z]' with 'x'",
+    "expected_function": "fn_substitute_string_with_regex",
+    "expected_parameters": {
+      "source_string": "abcDEF",
+      "regex": "[A-Z]",
+      "replacement": "x"
+    }
+  },
+  {
+    "prompt": "In 'file.txt', replace regex '\\.txt$' with '.md'",
+    "expected_function": "fn_substitute_string_with_regex",
+    "expected_parameters": {
+      "source_string": "file.txt",
+      "regex": "\\.txt$",
+      "replacement": ".md"
+    }
+  },
+  {
+    "prompt": "In 'banana', replace regex 'a' with 'o'",
+    "expected_function": "fn_substitute_string_with_regex",
+    "expected_parameters": {
+      "source_string": "banana",
+      "regex": "a",
+      "replacement": "o"
+    }
+  },
+  {
+    "prompt": "In 'red green blue', replace regex 'green' with 'amber'",
+    "expected_function": "fn_substitute_string_with_regex",
+    "expected_parameters": {
+      "source_string": "red green blue",
+      "regex": "green",
+      "replacement": "amber"
+    }
+  },
+  {
+    "prompt": "In 'user@example.com', replace regex '@' with ' at '",
+    "expected_function": "fn_substitute_string_with_regex",
+    "expected_parameters": {
+      "source_string": "user@example.com",
+      "regex": "@",
+      "replacement": " at "
+    }
+  },
+  {
+    "prompt": "In '001122', replace regex '0+' with 'zero'",
+    "expected_function": "fn_substitute_string_with_regex",
+    "expected_parameters": {
+      "source_string": "001122",
+      "regex": "0+",
+      "replacement": "zero"
+    }
+  },
+  {
+    "prompt": "In 'path/to/file', replace regex '/' with '::'",
+    "expected_function": "fn_substitute_string_with_regex",
+    "expected_parameters": {
+      "source_string": "path/to/file",
+      "regex": "/",
+      "replacement": "::"
+    }
+  },
+  {
+    "prompt": "In 'yes YES Yes', replace regex '(?i)yes' with 'no'",
+    "expected_function": "fn_substitute_string_with_regex",
+    "expected_parameters": {
+      "source_string": "yes YES Yes",
+      "regex": "(?i)yes",
+      "replacement": "no"
+    }
+  },
+  {
+    "prompt": "In 'a---b', replace regex '-+' with '-'",
+    "expected_function": "fn_substitute_string_with_regex",
+    "expected_parameters": {
+      "source_string": "a---b",
+      "regex": "-+",
+      "replacement": "-"
+    }
+  }
 ]

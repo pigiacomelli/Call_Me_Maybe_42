@@ -1,92 +1,302 @@
 [
-    {
-        "prompt": "Greet Alice"
-    },
-    {
-        "prompt": "Greet Bob"
-    },
-    {
-        "prompt": "Greet Charlie"
-    },
-    {
-        "prompt": "Greet Mallory"
-    },
-    {
-        "prompt": "Greet Eve"
-    },
-    {
-        "prompt": "Greet Oscar"
-    },
-    {
-        "prompt": "What is the sum of 10 and 20?"
-    },
-    {
-        "prompt": "Add 999 and 1"
-    },
-    {
-        "prompt": "Calculate the sum of 45 and 78"
-    },
-    {
-        "prompt": "What is the sum of -5 and 12?"
-    },
-    {
-        "prompt": "Add 3.5 and 2.5"
-    },
-    {
-        "prompt": "What is the sum of 1000000 and 250000?"
-    },
-    {
-        "prompt": "What is the square root of 25?"
-    },
-    {
-        "prompt": "Calculate the square root of 256"
-    },
-    {
-        "prompt": "Find the square root of 1024"
-    },
-    {
-        "prompt": "What is the square root of 0?"
-    },
-    {
-        "prompt": "Calculate the square root of 2.25"
-    },
-    {
-        "prompt": "Replace all digits in 'abc123xyz456' with X"
-    },
-    {
-        "prompt": "Replace all spaces in 'hello world from python' with _"
-    },
-    {
-        "prompt": "Replace all vowels in 'Artificial Intelligence' with *"
-    },
-    {
-        "prompt": "Substitute all occurrences of 'cat' with 'dog' in the string 'cat cat cat'"
-    },
-    {
-        "prompt": "Substitute all occurrences of 'foo' with 'bar' in the string 'foo foo baz foo'"
-    },
-    {
-        "prompt": "Substitute all occurrences of '[0-9]' with '#' in the string 'Phone 123-456'"
-    },
-    {
-        "prompt": "Replace all punctuation in 'Hello, world! How are you?' with '.'"
-    },
-    {
-        "prompt": "Reverse the string 'OpenAI'"
-    },
-    {
-        "prompt": "Reverse the string 'Python'"
-    },
-    {
-        "prompt": "Reverse the string '123456789'"
-    },
-    {
-        "prompt": "Reverse the string 'racecar'"
-    },
-    {
-        "prompt": "Reverse the string 'Hello, World!'"
-    },
-    {
-        "prompt": "Reverse the string '42 Porto'"
-    }
+  {
+    "prompt": "Greet Alice"
+  },
+  {
+    "prompt": "Greet Bob"
+  },
+  {
+    "prompt": "Greet Charlie"
+  },
+  {
+    "prompt": "Greet Diana"
+  },
+  {
+    "prompt": "Greet Eve"
+  },
+  {
+    "prompt": "Greet Frank"
+  },
+  {
+    "prompt": "Greet Grace"
+  },
+  {
+    "prompt": "Greet Heidi"
+  },
+  {
+    "prompt": "Greet Ivan"
+  },
+  {
+    "prompt": "Greet Judy"
+  },
+  {
+    "prompt": "Greet Mallory"
+  },
+  {
+    "prompt": "Greet Niaj"
+  },
+  {
+    "prompt": "Greet Olivia"
+  },
+  {
+    "prompt": "Greet Peggy"
+  },
+  {
+    "prompt": "Greet Rupert"
+  },
+  {
+    "prompt": "Greet Sybil"
+  },
+  {
+    "prompt": "Greet Trent"
+  },
+  {
+    "prompt": "Greet Uma"
+  },
+  {
+    "prompt": "Greet Victor"
+  },
+  {
+    "prompt": "Greet Wendy"
+  },
+  {
+    "prompt": "Add 2 and 3"
+  },
+  {
+    "prompt": "Add 10 and 20"
+  },
+  {
+    "prompt": "Add 265 and 345"
+  },
+  {
+    "prompt": "Add -5 and 12"
+  },
+  {
+    "prompt": "Add 3.5 and 2.5"
+  },
+  {
+    "prompt": "Add 0 and 0"
+  },
+  {
+    "prompt": "Add 999 and 1"
+  },
+  {
+    "prompt": "Add 1000000 and 250000"
+  },
+  {
+    "prompt": "Add -20 and -22"
+  },
+  {
+    "prompt": "Add 0.25 and 0.75"
+  },
+  {
+    "prompt": "Add 42 and 58"
+  },
+  {
+    "prompt": "Add 17 and 19"
+  },
+  {
+    "prompt": "Add 1234 and 5678"
+  },
+  {
+    "prompt": "Add -1.5 and 4.25"
+  },
+  {
+    "prompt": "Add 81 and 9"
+  },
+  {
+    "prompt": "Add 7.125 and 2.875"
+  },
+  {
+    "prompt": "Add 500 and -125"
+  },
+  {
+    "prompt": "Add 64 and 36"
+  },
+  {
+    "prompt": "Add 100.5 and 99.5"
+  },
+  {
+    "prompt": "Add -999 and 1000"
+  },
+  {
+    "prompt": "Calculate the square root of 0"
+  },
+  {
+    "prompt": "Calculate the square root of 1"
+  },
+  {
+    "prompt": "Calculate the square root of 2.25"
+  },
+  {
+    "prompt": "Calculate the square root of 4"
+  },
+  {
+    "prompt": "Calculate the square root of 9"
+  },
+  {
+    "prompt": "Calculate the square root of 16"
+  },
+  {
+    "prompt": "Calculate the square root of 25"
+  },
+  {
+    "prompt": "Calculate the square root of 36"
+  },
+  {
+    "prompt": "Calculate the square root of 49"
+  },
+  {
+    "prompt": "Calculate the square root of 64"
+  },
+  {
+    "prompt": "Calculate the square root of 81"
+  },
+  {
+    "prompt": "Calculate the square root of 100"
+  },
+  {
+    "prompt": "Calculate the square root of 121"
+  },
+  {
+    "prompt": "Calculate the square root of 144"
+  },
+  {
+    "prompt": "Calculate the square root of 169"
+  },
+  {
+    "prompt": "Calculate the square root of 196"
+  },
+  {
+    "prompt": "Calculate the square root of 225"
+  },
+  {
+    "prompt": "Calculate the square root of 256"
+  },
+  {
+    "prompt": "Calculate the square root of 625"
+  },
+  {
+    "prompt": "Calculate the square root of 1024"
+  },
+  {
+    "prompt": "Reverse the string 'OpenAI'"
+  },
+  {
+    "prompt": "Reverse the string 'Python'"
+  },
+  {
+    "prompt": "Reverse the string 'hello'"
+  },
+  {
+    "prompt": "Reverse the string 'world'"
+  },
+  {
+    "prompt": "Reverse the string '123456789'"
+  },
+  {
+    "prompt": "Reverse the string 'racecar'"
+  },
+  {
+    "prompt": "Reverse the string 'Hello, World!'"
+  },
+  {
+    "prompt": "Reverse the string '42 Porto'"
+  },
+  {
+    "prompt": "Reverse the string 'Call Me Maybe'"
+  },
+  {
+    "prompt": "Reverse the string 'a b c'"
+  },
+  {
+    "prompt": "Reverse the string 'UPPERCASE'"
+  },
+  {
+    "prompt": "Reverse the string 'mixedCase'"
+  },
+  {
+    "prompt": "Reverse the string 'with-dashes'"
+  },
+  {
+    "prompt": "Reverse the string 'under_score'"
+  },
+  {
+    "prompt": "Reverse the string 'dots...'"
+  },
+  {
+    "prompt": "Reverse the string 'Question?'"
+  },
+  {
+    "prompt": "Reverse the string 'Café'"
+  },
+  {
+    "prompt": "Reverse the string 'two words'"
+  },
+  {
+    "prompt": "Reverse the string ' leading'"
+  },
+  {
+    "prompt": "Reverse the string 'trailing '"
+  },
+  {
+    "prompt": "In 'abc123xyz456', replace regex '[0-9]' with 'X'"
+  },
+  {
+    "prompt": "In 'hello world', replace regex ' ' with '_'"
+  },
+  {
+    "prompt": "In 'Artificial Intelligence', replace regex '[aeiouAEIOU]' with '*'"
+  },
+  {
+    "prompt": "In 'cat cat cat', replace regex 'cat' with 'dog'"
+  },
+  {
+    "prompt": "In 'foo foo baz foo', replace regex 'foo' with 'bar'"
+  },
+  {
+    "prompt": "In 'Phone 123-456', replace regex '[0-9]' with '#'"
+  },
+  {
+    "prompt": "In 'Hello, world!', replace regex '[.,!]' with '.'"
+  },
+  {
+    "prompt": "In 'AAABBB', replace regex 'A+' with 'a'"
+  },
+  {
+    "prompt": "In 'item-42', replace regex '^item-' with 'product-'"
+  },
+  {
+    "prompt": "In '2026-09-14', replace regex '-' with '/'"
+  },
+  {
+    "prompt": "In 'one two three', replace regex '\\s+' with '-'"
+  },
+  {
+    "prompt": "In 'abcDEF', replace regex '[A-Z]' with 'x'"
+  },
+  {
+    "prompt": "In 'file.txt', replace regex '\\.txt$' with '.md'"
+  },
+  {
+    "prompt": "In 'banana', replace regex 'a' with 'o'"
+  },
+  {
+    "prompt": "In 'red green blue', replace regex 'green' with 'amber'"
+  },
+  {
+    "prompt": "In 'user@example.com', replace regex '@' with ' at '"
+  },
+  {
+    "prompt": "In '001122', replace regex '0+' with 'zero'"
+  },
+  {
+    "prompt": "In 'path/to/file', replace regex '/' with '::'"
+  },
+  {
+    "prompt": "In 'yes YES Yes', replace regex '(?i)yes' with 'no'"
+  },
+  {
+    "prompt": "In 'a---b', replace regex '-+' with '-'"
+  }
 ]

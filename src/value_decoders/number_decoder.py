@@ -1,8 +1,12 @@
+"""Constrain generated tokens to a valid JSON number."""
+
 from enum import Enum
 from src.value_decoders.base import ValueDecoder
 
 
 class NumberState(Enum):
+    """Represent states in the JSON-number finite-state machine."""
+
     START = 1
     SIGN = 2
     INTEGER = 3
@@ -11,22 +15,20 @@ class NumberState(Enum):
 
 
 class NumberDecoder(ValueDecoder):
-    """
-    Constrained decoder for JSON numbers using an explicit FSM.
-    """
+    """Decode JSON numbers using an explicit finite-state machine."""
 
     def __init__(self) -> None:
+        """Initialize an empty number decoder."""
         self.reset()
 
     def reset(self) -> None:
-        """
-        Reset the decoder state.
-        """
+        """Reset the decoder state."""
         self._buffer: str = ""
         self._finished: bool = False
         self._state = NumberState.START
 
     def _transition(self, state: NumberState, char: str) -> NumberState | None:
+        """Return the next state for one character, or reject it."""
         if state == NumberState.START:
             if char == "-":
                 return NumberState.SIGN
@@ -56,6 +58,7 @@ class NumberDecoder(ValueDecoder):
         return None
 
     def _is_valid_transition(self, token_text: str) -> bool:
+        """Return whether a complete token preserves a valid number prefix."""
         current_state = self._state
         for char in token_text:
             next_state = self._transition(current_state, char)
@@ -68,9 +71,7 @@ class NumberDecoder(ValueDecoder):
         self,
         vocabulary: dict[int, str],
     ) -> set[int]:
-        """
-        Return every token that can legally continue the current number.
-        """
+        """Return every token that can legally continue the current number."""
         valid: set[int] = set()
 
         for token_id, token_text in vocabulary.items():
@@ -84,6 +85,8 @@ class NumberDecoder(ValueDecoder):
         token_id: int,
         token_text: str,
     ) -> None:
+        """Consume one token accepted by the number state machine."""
+        del token_id
         if not self._is_valid_transition(token_text):
             raise ValueError("Invalid number token.")
 
@@ -96,33 +99,25 @@ class NumberDecoder(ValueDecoder):
         self._buffer += token_text
 
     def can_finalize(self) -> bool:
-        """
-        Return True if the decoder is in a valid state to be finalized.
-        """
+        """Return whether the current number is syntactically complete."""
         return self._state in (NumberState.INTEGER, NumberState.FRACTION)
 
     def finalize(self) -> None:
-        """
-        Mark the generation as finished.
-        """
+        """Mark a complete number as finished."""
         if self._state not in (NumberState.INTEGER, NumberState.FRACTION):
-            raise ValueError(
-                f"Number is incomplete at state {self._state.name}.")
+            raise ValueError(f"Number is incomplete at state {self._state.name}.")
         self._finished = True
 
     def finished(self) -> bool:
-        """
-        Return True ONLY if finalize() has been called.
-        """
+        """Return whether the decoder has been finalized."""
         return self._finished
 
     def current_text(self) -> str:
+        """Return the generated number text."""
         return self._buffer
 
     def value(self) -> int | float:
-        """
-        Return the decoded number.
-        """
+        """Return the finalized number as an integer or float."""
         if not self._finished:
             raise ValueError("Number is not complete.")
 

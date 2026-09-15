@@ -1,3 +1,1 @@
-"""
-Value Decoders Package.
-"""
+"""Provide schema-aware decoders for JSON values."""

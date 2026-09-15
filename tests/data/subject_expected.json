@@ -1,0 +1,69 @@
+[
+  {
+    "prompt": "What is the sum of 2 and 3?",
+    "expected_function": "fn_add_numbers",
+    "expected_parameters": {"a": 2.0, "b": 3.0}
+  },
+  {
+    "prompt": "What is the sum of 265 and 345?",
+    "expected_function": "fn_add_numbers",
+    "expected_parameters": {"a": 265.0, "b": 345.0}
+  },
+  {
+    "prompt": "Greet shrek",
+    "expected_function": "fn_greet",
+    "expected_parameters": {"name": "shrek"}
+  },
+  {
+    "prompt": "Greet john",
+    "expected_function": "fn_greet",
+    "expected_parameters": {"name": "john"}
+  },
+  {
+    "prompt": "Reverse the string 'hello'",
+    "expected_function": "fn_reverse_string",
+    "expected_parameters": {"s": "hello"}
+  },
+  {
+    "prompt": "Reverse the string 'world'",
+    "expected_function": "fn_reverse_string",
+    "expected_parameters": {"s": "world"}
+  },
+  {
+    "prompt": "What is the square root of 16?",
+    "expected_function": "fn_get_square_root",
+    "expected_parameters": {"a": 16.0}
+  },
+  {
+    "prompt": "Calculate the square root of 144",
+    "expected_function": "fn_get_square_root",
+    "expected_parameters": {"a": 144.0}
+  },
+  {
+    "prompt": "Replace all numbers in \"Hello 34 I'm 233 years old\" with NUMBERS",
+    "expected_function": "fn_substitute_string_with_regex",
+    "expected_parameters": {
+      "source_string": "Hello 34 I'm 233 years old",
+      "regex": "[0-9]+",
+      "replacement": "NUMBERS"
+    }
+  },
+  {
+    "prompt": "Replace all vowels in 'Programming is fun' with asterisks",
+    "expected_function": "fn_substitute_string_with_regex",
+    "expected_parameters": {
+      "source_string": "Programming is fun",
+      "regex": "[aeiouAEIOU]",
+      "replacement": "*"
+    }
+  },
+  {
+    "prompt": "Substitute the word 'cat' with 'dog' in 'The cat sat on the mat with another cat'",
+    "expected_function": "fn_substitute_string_with_regex",
+    "expected_parameters": {
+      "source_string": "The cat sat on the mat with another cat",
+      "regex": "cat",
+      "replacement": "dog"
+    }
+  }
+]

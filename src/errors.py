@@ -1,6 +1,4 @@
-"""
-Custom exception classes for the function calling application.
-"""
+"""Define application-specific exception classes."""
 
 
 class ParserError(Exception):

@@ -1,89 +1,66 @@
-# Call Me Maybe: Constrained Decoding for LLM Function Calling
+*This project has been created as part of the 42 curriculum by pigiacomelli.*
 
-A lightweight, robust, and dependency-optimized function-calling pipeline using a `Qwen 0.6B` causal language model. This project achieves structured JSON function-calling outputs by manually masking the model's output logits at each step based on a custom JSON prefix state machine.
+# Call Me Maybe
 
-## Project Overview
+## Description
 
-State-of-the-art LLMs can generate structured tool calls, but smaller models (under 1B parameters) struggle to consistently adhere to strict syntax rules. Instead of using external heavy dependencies (like Outlines or Guidance), this project implements:
-1. A state-aware JSON prefix parser that determines what token types are permitted at any generation stage.
-2. A vocabulary classification mapping that groups GPT-2 BPE tokens by type (numeric, boolean, strings, literal) for O(1) matching.
-3. An active logit-masking decoder loop that constrains token selection strictly to grammatically valid options.
-4. Pydantic validation that checks name consistency and parameter type definitions post-generation.
+Call Me Maybe translates natural-language requests into schema-valid function calls.
+It uses the required `Qwen/Qwen3-0.6B` model to choose a function and to resolve
+ambiguous arguments. Token-level constrained decoding limits every model decision to
+values accepted by the selected function schema. The final JSON envelope is assembled
+deterministically and validated with Pydantic before it is written.
 
----
+Each output entry contains exactly:
 
-## Architectural Layout
-
-```
-.
-├── data
-│   ├── input
-│   │   ├── function_calling_tests.json   # Test prompts
-│   │   └── functions_definition.json     # Predefined schemas
-│   └── output
-│       └── function_calling_results.json # Generated outputs
-├── llm_sdk                               # Causal LM wrapper library
-├── src
-│   ├── __init__.py                       # Package definition
-│   ├── __main__.py                       # Package entry point
-│   ├── cli.py                            # CommandLine interface logic
-│   ├── decoder.py                        # ConstrainedDecoder & state machine
-│   ├── errors.py                         # Custom Exceptions
-│   ├── generator.py                      # Pipeline orchestrator
-│   ├── llm.py                            # LLM class & vocab pre-filtering
-│   ├── models.py                         # Pydantic schemas
-│   ├── parser.py                         # File parsing & validation
-│   ├── validator.py                      # Schema & type validation
-│   └── writer.py                         # JSON output serialization
-├── Makefile                              # Make shortcuts
-├── pyproject.toml                        # Workspace configuration
-└── README.md                             # Documentation
+```json
+{
+  "prompt": "Add 2 and 3",
+  "name": "fn_add_numbers",
+  "parameters": {
+    "a": 2,
+    "b": 3
+  }
+}
 ```
 
----
+The implementation supports `string`, `number`, and `boolean` parameter types. It
+does not import PyTorch, Transformers, Hugging Face, DSPy, Outlines, or similar
+packages directly; model access is isolated behind the supplied `llm_sdk` package.
 
-## Technical Specifications
+## Architecture
 
-### 1. JSON Prefix State Machine
-The core validation is managed in `src/decoder.py` by `get_parser_state()`. It parses the generated JSON substring token-by-token and maps it to one of the following states:
-*   `LITERAL`: Expecting a specific string literal (like `{`, `":`, `", "parameters": {`).
-*   `FUNC_NAME`: Expecting characters matching one of the allowed function names.
-*   `NUM_VALUE`: Expecting characters forming a valid integer, decimal, or scientific notation.
-*   `STR_VALUE`: Expecting characters inside a quoted string value (allowing escape sequences).
-*   `BOOL_VALUE`: Expecting the literal `true` or `false`.
-*   `DONE`: The JSON structure is complete and closed (with `}}`).
-*   `INVALID`: Syntactically incorrect JSON or violating schema definitions.
+```mermaid
+flowchart LR
+    A[JSON prompts] --> B[Pydantic parser]
+    C[Function definitions] --> B
+    B --> D[LLM function selector]
+    D --> E[Schema-aware parameter decoder]
+    E --> F[Pydantic validator]
+    F --> G[Deterministic JSON writer]
+```
 
-### 2. Logit Masking Optimization
-To avoid scanning the entire 150k vocabulary on every token generation step:
-*   **Pre-filtered Classes**: During initialization, `LLM.load_vocab()` filters candidate IDs for `number` (numeric characters), `boolean` (letters of `true`/`false`), `quote` (containing `"`), and `non-quote`.
-*   **Suffix State Matching**: During generation:
-    *   In the `LITERAL` state, we check if the candidate token matches the expected literal without running the parser unless the token is longer than the expected literal.
-    *   In the `FUNC_NAME` state, we perform string prefix/split matches rather than full regex evaluations.
-*   These optimizations reduce the generation time to ~1.5–2 seconds per token on standard CPUs.
+- `Parser` loads both input files into strict Pydantic models.
+- `Selector` uses Qwen logits to choose only among the supplied function names.
+- `Decoder` extracts unambiguous values and uses constrained LLM decoding for the
+  remaining values.
+- `Validator` checks function names, required parameters, extra parameters, and types.
+- `Writer` creates the destination directory and serializes valid JSON without prose.
 
----
+## Instructions
 
-## Installation & Setup
-
-Ensure you have `uv` installed, which manages all workspace python environments:
+Python 3.10 or newer and `uv` are required. Install the exact locked dependencies with:
 
 ```bash
-# Sync virtual environment & download dependencies
 make install
 ```
 
----
-
-## Running & CLI Usage
-
-By default, running `make run` processes the default input datasets:
+Run with the default files in `data/input/`:
 
 ```bash
 make run
 ```
 
-You can customize the input, output, and schema definition paths via CLI arguments:
+Run with explicit paths:
 
 ```bash
 uv run python -m src \
@@ -92,16 +69,142 @@ uv run python -m src \
   --output data/output/function_calling_results.json
 ```
 
----
-
-## Quality Assurance & Verification
-
-The project complies with strict coding standards:
+The output directory is generated at runtime and is intentionally excluded from Git.
+To use Python's debugger or remove local caches:
 
 ```bash
-# Run both flake8 linting and mypy static typing checks
+make debug
+make clean
+```
+
+## Constrained Decoding Algorithm
+
+Function selection is performed by the LLM, not by keyword matching. Every available
+function name is tokenized first. At each generation step, the selector retains only
+tokens that continue at least one candidate name, masks all other logits, and chooses
+the highest-scoring valid token. Generation stops only when the token sequence exactly
+matches a supplied function name.
+
+Parameter decoding is driven by the selected schema:
+
+1. The parameter type selects a finite-state decoder for JSON numbers, strings,
+   booleans, or regex strings.
+2. The decoder tests vocabulary tokens against its current state and exposes only legal
+   continuations.
+3. Invalid-token logits are replaced with negative infinity.
+4. The highest-scoring remaining token is appended to the context.
+5. Generation ends only in a final state accepted by that parameter decoder.
+
+For regular expressions and replacement strings, ambiguous requests are converted into
+a small set of prompt-derived semantic candidates. The LLM then selects one candidate
+through the same prefix-constrained process. Explicit quoted values and unambiguous
+numbers can safely take a direct extraction path; this avoids unnecessary inference
+without replacing the required LLM-based function selection.
+
+The JSON object itself is never requested as unconstrained free text. Python creates its
+fixed keys and Pydantic validates the complete call against the chosen function before
+serialization. This guarantees parseable JSON and schema-correct types whenever a call
+is written.
+
+## Design Decisions
+
+- **Public SDK boundary:** application code uses only public `llm_sdk` methods for
+  encoding, vocabulary access, and logits.
+- **No direct heavyweight model dependency:** all model-framework details remain in
+  the supplied SDK.
+- **Strict models:** unknown input fields are rejected instead of being silently ignored.
+- **Small decoders:** separate finite-state machines make type rules testable and easier
+  to explain during peer review.
+- **Deterministic output structure:** only semantic choices are delegated to the model;
+  punctuation and JSON keys are constructed by the application.
+- **Caching:** valid string-token sets and filtered numeric/boolean vocabularies are
+  reused to reduce repeated full-vocabulary scans.
+- **Graceful boundaries:** malformed or missing files, invalid schemas, inference
+  failures, and output errors produce clear messages and a non-zero exit status.
+
+## Performance Analysis
+
+The final subject-sample benchmark was executed end to end with
+`Qwen/Qwen3-0.6B` on CPU:
+
+| Metric | Result |
+| --- | ---: |
+| Cases | 11 |
+| Exact calls | 11/11 (100%) |
+| Function accuracy | 100% |
+| Parameter accuracy | 100% |
+| Valid JSON | 100% |
+| Schema validity | 100% |
+| Elapsed time | 53.78 seconds |
+| Subject limit | 300 seconds |
+
+The direct extraction path and candidate short-circuit reduced the same benchmark from
+342.10 seconds to 53.78 seconds, while preserving 11/11 exact results. Runtime depends
+on CPU, memory pressure, and whether model files are already cached. The detailed result
+is stored in `reports/subject_sample_results.json`.
+
+An additional 100-case generalization benchmark completed with 100/100 exact calls,
+100% schema-valid JSON, and a measured runtime of 424.37 seconds. This larger internal
+suite is not the 11-case subject performance profile; it exercises more varied names,
+signed and decimal numbers, Unicode strings, and regular expressions. Its detailed
+result is stored in `reports/benchmark_results.json`.
+
+## Challenges Faced
+
+The small model initially produced plausible but incorrect regexes and replacement
+strings. Two failures were especially visible: a numeric example became a literal number
+pattern, and a vowel replacement confused the match pattern with the replacement value.
+Constraining those decisions to named, prompt-derived candidates fixed the ambiguity.
+
+The first accurate version reached 11/11 but exceeded five minutes. Profiling showed
+that obvious values were still being generated token by token. Extracting only values
+that are structurally unambiguous, returning a sole valid candidate immediately, and
+caching token filters brought the measured runtime below the subject limit.
+
+Vocabulary handling was another source of complexity because byte-level BPE tokens are
+not always directly readable Unicode. A local reversible byte-to-Unicode mapping decodes
+the public vocabulary file without importing tokenizer internals.
+
+## Testing Strategy
+
+The test suite covers parsers, writers, Pydantic validation, function selection,
+number/boolean/string/regex state machines, direct extraction, token masking, and common
+failure paths. Run all checks with:
+
+```bash
+uv run pytest -q
 make lint
 ```
 
-*   **Linting**: Verified using `flake8` to adhere to PEP 8 standards with zero warnings.
-*   **Type Safety**: Verified using `mypy` with strict annotations and check flags (no `Any` leaks or untyped signatures).
+The current suite contains 58 passing tests. The benchmark invokes the real CLI in a
+subprocess, reads the generated file, and independently measures JSON validity, function
+accuracy, parameter accuracy, schema validity, exact accuracy, and elapsed time:
+
+```bash
+uv run python tests/benchmark.py \
+  --cases tests/data/subject_expected.json \
+  --profile subject-sample-11 \
+  --performance-limit-seconds 300
+```
+
+Additional deterministic cases are available through `tests/generate_100_prompts.py`
+to exercise varied names, signed and decimal numbers, quoted Unicode strings, and regex
+substitutions.
+
+## Resources
+
+- [Python documentation](https://docs.python.org/3/)
+- [Python `json` module](https://docs.python.org/3/library/json.html)
+- [Pydantic documentation](https://docs.pydantic.dev/)
+- [NumPy documentation](https://numpy.org/doc/)
+- [Qwen3-0.6B model card](https://huggingface.co/Qwen/Qwen3-0.6B)
+- [Hugging Face generation strategies](https://huggingface.co/docs/transformers/generation_strategies)
+- The supplied Call Me Maybe subject and `llm_sdk` package.
+
+### Use of AI
+
+AI assistance was used to review the implementation against the subject, identify edge
+cases, propose tests, improve documentation, and investigate benchmark failures. The
+resulting code was checked with unit tests, `flake8`, `mypy`, Pydantic validation, and
+measured end-to-end benchmarks. AI was not used as a runtime dependency and does not
+replace Qwen's required function-selection decision.

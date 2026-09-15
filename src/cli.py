@@ -1,6 +1,4 @@
-"""
-Command-line interface.
-"""
+"""Define the Call Me Maybe command-line interface."""
 
 import argparse
 
@@ -11,13 +9,12 @@ DEFAULT_OUTPUT = "data/output/function_calling_results.json"
 
 
 def parse_args() -> argparse.Namespace:
-    """
-    Parse command-line arguments.
+    """Parse command-line arguments.
 
     Returns:
         Parsed command-line arguments.
-    """
 
+    """
     parser = argparse.ArgumentParser(
         description="Function Calling using constrained decoding."
     )

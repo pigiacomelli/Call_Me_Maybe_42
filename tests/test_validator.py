@@ -1,20 +1,21 @@
+"""Tests for generated function-call validation."""
+
 import pytest
-import sys
-from pydantic import ValidationError as PydanticValidationError
 
-# Monkey-patch src.errors because the codebase has bugs but I cannot modify it
-import src.errors
-class ValidationError(Exception): pass
-class WriterError(Exception): pass
-src.errors.ValidationError = ValidationError
-src.errors.WriterError = WriterError
-
+from src.errors import ValidationError
+from src.models import (
+    FunctionCall,
+    FunctionDefinition,
+    ParameterDefinition,
+    ReturnDefinition,
+)
 from src.validator import Validator
-from src.models import FunctionCall, FunctionDefinition, ParameterDefinition, ReturnDefinition
 
 
 @pytest.fixture
-def sample_function():
+def sample_function() -> FunctionDefinition:
+    """Return a function schema containing every supported parameter type."""
+
     return FunctionDefinition(
         name="get_weather",
         description="Get weather info",
@@ -23,59 +24,74 @@ def sample_function():
             "days": ParameterDefinition(type="number"),
             "include_alerts": ParameterDefinition(type="boolean"),
         },
-        returns=ReturnDefinition(type="string")
+        returns=ReturnDefinition(type="string"),
     )
 
-def test_validator_valid_json(sample_function):
+
+def test_validator_valid_json(sample_function: FunctionDefinition) -> None:
     call = FunctionCall(
         prompt="weather",
         name="get_weather",
-        parameters={"location": "Tokyo", "days": 3, "include_alerts": True}
+        parameters={"location": "Tokyo", "days": 3, "include_alerts": True},
     )
-    # Should not raise
+
     Validator.validate([call], [sample_function])
 
-def test_validator_missing_parameter(sample_function):
+
+def test_validator_missing_parameter(sample_function: FunctionDefinition) -> None:
     call = FunctionCall(
         prompt="weather",
         name="get_weather",
-        parameters={"location": "Tokyo", "days": 3}
+        parameters={"location": "Tokyo", "days": 3},
     )
+
     with pytest.raises(ValidationError, match="Missing parameter 'include_alerts'"):
         Validator.validate([call], [sample_function])
 
-def test_validator_extra_parameter(sample_function):
+
+def test_validator_extra_parameter(sample_function: FunctionDefinition) -> None:
     call = FunctionCall(
         prompt="weather",
         name="get_weather",
-        parameters={"location": "Tokyo", "days": 3, "include_alerts": True, "extra": "bad"}
+        parameters={
+            "location": "Tokyo",
+            "days": 3,
+            "include_alerts": True,
+            "extra": "bad",
+        },
     )
+
     with pytest.raises(ValidationError, match="Unexpected parameter 'extra'"):
         Validator.validate([call], [sample_function])
 
-def test_validator_incorrect_type_string(sample_function):
-    call = FunctionCall(
-        prompt="weather",
-        name="get_weather",
-        parameters={"location": 123, "days": 3, "include_alerts": True}
-    )
-    with pytest.raises(ValidationError, match="must be a string"):
-        Validator.validate([call], [sample_function])
 
-def test_validator_incorrect_type_number(sample_function):
+@pytest.mark.parametrize(
+    ("parameters", "message"),
+    [
+        (
+            {"location": 123, "days": 3, "include_alerts": True},
+            "must be a string",
+        ),
+        (
+            {"location": "Tokyo", "days": "3", "include_alerts": True},
+            "must be a number",
+        ),
+        (
+            {"location": "Tokyo", "days": 3, "include_alerts": "yes"},
+            "must be a boolean",
+        ),
+    ],
+)
+def test_validator_rejects_incorrect_types(
+    sample_function: FunctionDefinition,
+    parameters: dict[str, object],
+    message: str,
+) -> None:
     call = FunctionCall(
         prompt="weather",
         name="get_weather",
-        parameters={"location": "Tokyo", "days": "3", "include_alerts": True}
+        parameters=parameters,
     )
-    with pytest.raises(ValidationError, match="must be a number"):
-        Validator.validate([call], [sample_function])
 
-def test_validator_incorrect_type_boolean(sample_function):
-    call = FunctionCall(
-        prompt="weather",
-        name="get_weather",
-        parameters={"location": "Tokyo", "days": 3, "include_alerts": "yes"}
-    )
-    with pytest.raises(ValidationError, match="must be a boolean"):
+    with pytest.raises(ValidationError, match=message):
         Validator.validate([call], [sample_function])
