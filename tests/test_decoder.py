@@ -2,7 +2,8 @@
 
 import pytest
 
-from src.decoder import Decoder
+from src.decoder.candidate_builder import regex_candidates, replacement_candidates
+from src.decoder.exact_value_extractor import ExactValueExtractor
 from src.models import (
     FunctionDefinition,
     ParameterDefinition,
@@ -13,19 +14,21 @@ from src.models import (
 def test_quoted_values_support_mixed_quotes() -> None:
     prompt = "Replace 'cat' in \"I'm a cat\" with 'dog'"
 
-    assert Decoder._quoted_values(prompt) == ["cat", "I'm a cat", "dog"]
+    assert ExactValueExtractor.quoted_values(prompt) == [
+        "cat",
+        "I'm a cat",
+        "dog",
+    ]
 
 
 def test_regex_candidates_prioritize_matching_categories_and_literals() -> None:
-    decoder = object.__new__(Decoder)
-
     literal_candidates = {
         regex: description
-        for _, regex, description in decoder._regex_candidates("Replace the word 'a.b'")
+        for _, regex, description in regex_candidates("Replace the word 'a.b'")
     }
     category_candidates = {
         regex: description
-        for _, regex, description in decoder._regex_candidates("Replace all vowels")
+        for _, regex, description in regex_candidates("Replace all vowels")
     }
 
     assert set(literal_candidates) == {r"a\.b"}
@@ -33,9 +36,7 @@ def test_regex_candidates_prioritize_matching_categories_and_literals() -> None:
 
 
 def test_regex_candidates_preserve_explicit_regular_expression() -> None:
-    decoder = object.__new__(Decoder)
-
-    candidates = decoder._regex_candidates(
+    candidates = regex_candidates(
         "In 'abc123', replace regex '[0-9]+' with 'X'"
     )
 
@@ -45,17 +46,14 @@ def test_regex_candidates_preserve_explicit_regular_expression() -> None:
 
 
 def test_replacement_candidates_use_explicit_value_and_named_symbol() -> None:
-    decoder = object.__new__(Decoder)
-
-    literal = decoder._replacement_candidates("Replace 'cat' with 'dog'")
-    symbol = decoder._replacement_candidates("Replace vowels with asterisks")
+    literal = replacement_candidates("Replace 'cat' with 'dog'")
+    symbol = replacement_candidates("Replace vowels with asterisks")
 
     assert literal == [("literal_replacement", "dog", "the literal replacement 'dog'")]
     assert symbol == [("asterisks", "*", "one asterisk symbol")]
 
 
 def test_exact_value_fast_path_uses_schema_order_for_numbers() -> None:
-    decoder = object.__new__(Decoder)
     function = FunctionDefinition(
         name="add",
         description="Add values",
@@ -66,13 +64,13 @@ def test_exact_value_fast_path_uses_schema_order_for_numbers() -> None:
         returns=ReturnDefinition(type="number"),
     )
 
-    first = decoder._exact_value_from_prompt(
+    first = ExactValueExtractor.extract(
         "Add -2.5 and 7",
         function,
         "a",
         function.parameters["a"],
     )
-    second = decoder._exact_value_from_prompt(
+    second = ExactValueExtractor.extract(
         "Add -2.5 and 7",
         function,
         "b",
@@ -85,7 +83,6 @@ def test_exact_value_fast_path_uses_schema_order_for_numbers() -> None:
 
 
 def test_exact_value_fast_path_preserves_integer_schema_type() -> None:
-    decoder = object.__new__(Decoder)
     function = FunctionDefinition(
         name="compound_interest",
         description="Calculate compound interest",
@@ -97,13 +94,13 @@ def test_exact_value_fast_path_preserves_integer_schema_type() -> None:
         returns=ReturnDefinition(type="number"),
     )
 
-    principal = decoder._exact_value_from_prompt(
+    principal = ExactValueExtractor.extract(
         "Calculate interest on 1000 at 0.05 for 23 years",
         function,
         "principal",
         function.parameters["principal"],
     )
-    years = decoder._exact_value_from_prompt(
+    years = ExactValueExtractor.extract(
         "Calculate interest on 1000 at 0.05 for 23 years",
         function,
         "years",
@@ -116,8 +113,25 @@ def test_exact_value_fast_path_preserves_integer_schema_type() -> None:
     assert isinstance(years[1], int)
 
 
+def test_exact_value_fast_path_accepts_integral_scientific_notation() -> None:
+    function = FunctionDefinition(
+        name="repeat",
+        description="Repeat a value",
+        parameters={"count": ParameterDefinition(type="integer")},
+        returns=ReturnDefinition(type="string"),
+    )
+
+    result = ExactValueExtractor.extract(
+        "Repeat it 1e3 times",
+        function,
+        "count",
+        function.parameters["count"],
+    )
+
+    assert result == (True, 1000)
+
+
 def test_exact_value_fast_path_uses_quoted_source_text() -> None:
-    decoder = object.__new__(Decoder)
     function = FunctionDefinition(
         name="substitute",
         description="Replace text",
@@ -129,7 +143,7 @@ def test_exact_value_fast_path_uses_quoted_source_text() -> None:
         returns=ReturnDefinition(type="string"),
     )
 
-    result = decoder._exact_value_from_prompt(
+    result = ExactValueExtractor.extract(
         "Replace 'cat' with 'dog' in 'the cat sat here'",
         function,
         "source_string",
@@ -140,7 +154,6 @@ def test_exact_value_fast_path_uses_quoted_source_text() -> None:
 
 
 def test_exact_value_fast_path_prefers_explicit_source_position() -> None:
-    decoder = object.__new__(Decoder)
     function = FunctionDefinition(
         name="substitute",
         description="Replace text",
@@ -152,7 +165,7 @@ def test_exact_value_fast_path_prefers_explicit_source_position() -> None:
         returns=ReturnDefinition(type="string"),
     )
 
-    result = decoder._exact_value_from_prompt(
+    result = ExactValueExtractor.extract(
         "In 'item-42', replace regex '^item-' with 'product-'",
         function,
         "source_string",
@@ -163,7 +176,6 @@ def test_exact_value_fast_path_prefers_explicit_source_position() -> None:
 
 
 def test_exact_value_fast_path_preserves_explicit_person_name() -> None:
-    decoder = object.__new__(Decoder)
     function = FunctionDefinition(
         name="greet",
         description="Greet a person",
@@ -171,7 +183,7 @@ def test_exact_value_fast_path_preserves_explicit_person_name() -> None:
         returns=ReturnDefinition(type="string"),
     )
 
-    result = decoder._exact_value_from_prompt(
+    result = ExactValueExtractor.extract(
         "Greet Alice",
         function,
         "name",
@@ -182,7 +194,6 @@ def test_exact_value_fast_path_preserves_explicit_person_name() -> None:
 
 
 def test_exact_value_fast_path_extracts_database_name() -> None:
-    decoder = object.__new__(Decoder)
     function = FunctionDefinition(
         name="execute_query",
         description="Execute a query",
@@ -193,7 +204,7 @@ def test_exact_value_fast_path_extracts_database_name() -> None:
         returns=ReturnDefinition(type="string"),
     )
 
-    result = decoder._exact_value_from_prompt(
+    result = ExactValueExtractor.extract(
         "Run the query 'SELECT 1' on the system database",
         function,
         "database",
@@ -214,7 +225,6 @@ def test_exact_value_fast_path_preserves_complete_template(
     prompt: str,
     expected: str,
 ) -> None:
-    decoder = object.__new__(Decoder)
     function = FunctionDefinition(
         name="format_template",
         description="Format a template",
@@ -222,7 +232,7 @@ def test_exact_value_fast_path_preserves_complete_template(
         returns=ReturnDefinition(type="string"),
     )
 
-    result = decoder._exact_value_from_prompt(
+    result = ExactValueExtractor.extract(
         prompt,
         function,
         "template",

@@ -42,8 +42,6 @@ class LLM:
         # Pre-filtered candidate token lists
         self.number_candidate_ids: list[int] = []
         self.boolean_candidate_ids: list[int] = []
-        self.non_quote_token_ids: list[int] = []
-        self.quote_token_ids: list[int] = []
 
         self.load_vocab()
 
@@ -76,8 +74,6 @@ class LLM:
 
             self.number_candidate_ids.clear()
             self.boolean_candidate_ids.clear()
-            self.non_quote_token_ids.clear()
-            self.quote_token_ids.clear()
 
             # Helper for BPE character decoding
             unicode_to_byte = {value: key for key, value in _bytes_to_unicode().items()}
@@ -102,12 +98,6 @@ class LLM:
                 # Filter for boolean candidates
                 if all(c in "truefalse \t\n,}" for c in decoded):
                     self.boolean_candidate_ids.append(token_id)
-
-                # Filter for string quotes
-                if '"' in decoded:
-                    self.quote_token_ids.append(token_id)
-                else:
-                    self.non_quote_token_ids.append(token_id)
 
         except Exception as e:
             raise VocabularyError(f"Failed to load tokenizer vocabulary: {e}") from e

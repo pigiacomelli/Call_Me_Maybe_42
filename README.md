@@ -36,15 +36,24 @@ flowchart LR
     A[JSON prompts] --> B[Pydantic parser]
     C[Function definitions] --> B
     B --> D[LLM function selector]
-    D --> E[Schema-aware parameter decoder]
+    D --> E[Decoder facade]
+    E --> E1[Exact value extractor]
+    E --> E2[Semantic candidate selector]
+    E --> E3[Constrained value generator]
+    E3 --> E4[Value decoders]
+    E3 -.-> E5[Trace observer]
+    E3 -.-> E6[Recovery strategy]
     E --> F[Pydantic validator]
     F --> G[Deterministic JSON writer]
 ```
 
 - `Parser` loads both input files into strict Pydantic models.
 - `Selector` uses Qwen logits to choose only among the supplied function names.
-- `Decoder` extracts unambiguous values and uses constrained LLM decoding for the
-  remaining values.
+- `Decoder` is a small facade that routes each parameter to a focused component.
+- `ExactValueExtractor` handles only structurally unambiguous prompt values.
+- `SemanticCandidateSelector` constrains regex and replacement choices.
+- `ConstrainedValueGenerator` owns the token loop and exposes replaceable tracing and
+  recovery extension points.
 - `Validator` checks function names, required parameters, extra parameters, and types.
 - `Writer` creates the destination directory and serializes valid JSON without prose.
 
@@ -89,8 +98,8 @@ matches a supplied function name.
 
 Parameter decoding is driven by the selected schema:
 
-1. The parameter type selects a finite-state decoder for JSON numbers, strings,
-   booleans, or regex strings.
+1. The parameter type selects a finite-state decoder for JSON numbers, integers,
+   strings, or booleans. Regex semantics use a separate finite candidate selector.
 2. The decoder tests vocabulary tokens against its current state and exposes only legal
    continuations.
 3. Invalid-token logits are replaced with negative infinity.
@@ -117,6 +126,9 @@ is written.
 - **Strict models:** unknown input fields are rejected instead of being silently ignored.
 - **Small decoders:** separate finite-state machines make type rules testable and easier
   to explain during peer review.
+- **Composable orchestration:** extraction, semantic candidate selection, token
+  generation, tracing, and recovery have independent interfaces, keeping the main
+  decoder small and making bonus features additive.
 - **Deterministic output structure:** only semantic choices are delegated to the model;
   punctuation and JSON keys are constructed by the application.
 - **Caching:** valid string-token sets and filtered numeric/boolean vocabularies are
@@ -170,7 +182,8 @@ the public vocabulary file without importing tokenizer internals.
 ## Testing Strategy
 
 The test suite covers parsers, writers, Pydantic validation, function selection,
-number/boolean/string/regex state machines, direct extraction, token masking, and common
+number/integer/boolean/string state machines, semantic regex selection, direct
+extraction, token masking, and common
 failure paths. Run all checks with:
 
 ```bash
@@ -178,7 +191,7 @@ uv run pytest -q
 make lint
 ```
 
-The current suite contains 69 passing tests. The benchmark invokes the real CLI in a
+The current suite contains 68 passing tests. The benchmark invokes the real CLI in a
 subprocess, reads the generated file, and independently measures JSON validity, function
 accuracy, parameter accuracy, schema validity, exact accuracy, and elapsed time:
 
@@ -198,7 +211,7 @@ substitutions.
 - **Performance optimizations:** reusable string-token caches, prefiltered numeric and
   boolean vocabularies, deterministic extraction of unambiguous values, and immediate
   completion when only one constrained candidate remains.
-- **Comprehensive test suite:** 69 tests cover parsing, validation, serialization,
+- **Comprehensive test suite:** 68 tests cover parsing, validation, serialization,
   selector behavior, every supported value decoder, masking, extraction edge cases,
   and error paths. End-to-end benchmarks additionally measure accuracy, schema
   validity, JSON validity, and runtime with the real model.
