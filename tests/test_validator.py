@@ -38,6 +38,22 @@ def test_validator_valid_json(sample_function: FunctionDefinition) -> None:
     Validator.validate([call], [sample_function])
 
 
+def test_validator_accepts_integer_schema_value() -> None:
+    function = FunctionDefinition(
+        name="is_even",
+        description="Check whether a number is even",
+        parameters={"n": ParameterDefinition(type="integer")},
+        returns=ReturnDefinition(type="boolean"),
+    )
+    call = FunctionCall(
+        prompt="Is 4 even?",
+        name="is_even",
+        parameters={"n": 4},
+    )
+
+    Validator.validate([call], [function])
+
+
 def test_validator_missing_parameter(sample_function: FunctionDefinition) -> None:
     call = FunctionCall(
         prompt="weather",

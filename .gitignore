@@ -14,8 +14,10 @@ venv/
 data/output/
 tests/data/test_output.json
 
+# Local grading tool (not part of the submission)
+moulinette/
+
 # Editors and operating systems
 .idea/
 .vscode/
 .DS_Store
-

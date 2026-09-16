@@ -139,14 +139,14 @@ class Decoder:
 
         if parameter.type == "string":
             max_tokens = 16
-        elif parameter.type == "number":
+        elif parameter.type in {"number", "integer"}:
             max_tokens = 6
         else:
             max_tokens = 3
         tokens_generated = 0
 
         candidate_vocabulary = self._vocabulary
-        if parameter.type == "number":
+        if parameter.type in {"number", "integer"}:
             candidate_vocabulary = self._number_vocabulary
         elif parameter.type == "boolean":
             candidate_vocabulary = self._boolean_vocabulary
@@ -217,6 +217,9 @@ class Decoder:
             if parameter.type == "number":
                 return 0.0
 
+            if parameter.type == "integer":
+                return 0
+
             if parameter.type == "boolean":
                 return False
 
@@ -230,7 +233,7 @@ class Decoder:
         parameter: ParameterDefinition,
     ) -> tuple[bool, object]:
         """Return an unambiguous prompt value or signal that LLM work is needed."""
-        if parameter.type == "number":
+        if parameter.type in {"number", "integer"}:
             number_texts = re.findall(
                 r"(?<![\w.])-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?",
                 prompt,
@@ -238,12 +241,12 @@ class Decoder:
             number_parameters = [
                 name
                 for name, definition in selected_function.parameters.items()
-                if definition.type == "number"
+                if definition.type in {"number", "integer"}
             ]
             if len(number_texts) == len(number_parameters):
                 index = number_parameters.index(parameter_name)
                 text = number_texts[index]
-                if any(marker in text.casefold() for marker in (".", "e")):
+                if parameter.type == "number":
                     return True, float(text)
                 return True, int(text)
 
@@ -251,6 +254,24 @@ class Decoder:
             normalized_name = parameter_name.casefold()
             if normalized_name in {"regex", "pattern", "replacement"}:
                 return False, ""
+
+            if normalized_name == "database":
+                explicit_database = re.search(
+                    r"\b(?:on|from)\s+(?:the\s+)?([\w-]+)\s+database\b",
+                    prompt,
+                    flags=re.IGNORECASE,
+                )
+                if explicit_database:
+                    return True, explicit_database.group(1)
+
+            if normalized_name == "template":
+                explicit_template = re.fullmatch(
+                    r"\s*format\s+template\s*:\s*(.+?)\s*",
+                    prompt,
+                    flags=re.IGNORECASE | re.DOTALL,
+                )
+                if explicit_template:
+                    return True, explicit_template.group(1)
 
             quoted_values = self._quoted_values(prompt)
             if normalized_name in {"source", "source_string", "text"}:

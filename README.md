@@ -17,13 +17,15 @@ Each output entry contains exactly:
   "prompt": "Add 2 and 3",
   "name": "fn_add_numbers",
   "parameters": {
-    "a": 2,
-    "b": 3
+    "a": 2.0,
+    "b": 3.0
   }
 }
 ```
 
-The implementation supports `string`, `number`, and `boolean` parameter types. It
+The implementation supports `string`, `number`, `integer`, and `boolean` parameter
+types. JSON `number` values are serialized as floats, while `integer` values remain
+integers so that both schema types stay distinct. It
 does not import PyTorch, Transformers, Hugging Face, DSPy, Outlines, or similar
 packages directly; model access is isolated behind the supplied `llm_sdk` package.
 
@@ -176,7 +178,7 @@ uv run pytest -q
 make lint
 ```
 
-The current suite contains 58 passing tests. The benchmark invokes the real CLI in a
+The current suite contains 69 passing tests. The benchmark invokes the real CLI in a
 subprocess, reads the generated file, and independently measures JSON validity, function
 accuracy, parameter accuracy, schema validity, exact accuracy, and elapsed time:
 
@@ -190,6 +192,20 @@ uv run python tests/benchmark.py \
 Additional deterministic cases are available through `tests/generate_100_prompts.py`
 to exercise varied names, signed and decimal numbers, quoted Unicode strings, and regex
 substitutions.
+
+## Implemented Bonus Features
+
+- **Performance optimizations:** reusable string-token caches, prefiltered numeric and
+  boolean vocabularies, deterministic extraction of unambiguous values, and immediate
+  completion when only one constrained candidate remains.
+- **Comprehensive test suite:** 69 tests cover parsing, validation, serialization,
+  selector behavior, every supported value decoder, masking, extraction edge cases,
+  and error paths. End-to-end benchmarks additionally measure accuracy, schema
+  validity, JSON validity, and runtime with the real model.
+
+These are the only bonus items claimed as complete. Multi-model support, a fully
+reimplemented tokenizer, nested argument schemas, generation visualization, and
+advanced retry-based recovery are not claimed.
 
 ## Resources
 

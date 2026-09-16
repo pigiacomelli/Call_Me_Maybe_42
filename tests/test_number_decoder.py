@@ -10,14 +10,14 @@ except ImportError:
 @pytest.mark.parametrize(
     "value_str, expected",
     [
-        ("0", 0),
-        ("1", 1),
-        ("-1", -1),
-        ("25", 25),
-        ("-25", -25),
+        ("0", 0.0),
+        ("1", 1.0),
+        ("-1", -1.0),
+        ("25", 25.0),
+        ("-25", -25.0),
         ("3.14", 3.14),
         ("-2.5", -2.5),
-        ("1000000", 1000000),
+        ("1000000", 1000000.0),
     ],
 )
 def test_number_decoder_valid_cases(value_str, expected):
@@ -29,6 +29,7 @@ def test_number_decoder_valid_cases(value_str, expected):
     decoder.finalize()
     assert decoder.finished() is True
     assert decoder.value() == expected
+    assert isinstance(decoder.value(), float)
 
 
 @pytest.mark.skipif(NumberDecoder is None, reason="NumberDecoder not implemented")

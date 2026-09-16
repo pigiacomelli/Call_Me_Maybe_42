@@ -30,4 +30,4 @@ pythonpath = ["."]
 testpaths = ["tests"]
 
 [tool.mypy]
-exclude = ["^llm_sdk/", "^tests/"]
+exclude = ["^llm_sdk/", "^moulinette/", "^tests/"]

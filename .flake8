@@ -1,4 +1,4 @@
 [flake8]
-exclude = .git,.venv,__pycache__,llm_sdk
+exclude = .git,.venv,__pycache__,llm_sdk,moulinette
 max-line-length = 88
 extend-ignore = E203

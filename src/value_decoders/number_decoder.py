@@ -116,12 +116,9 @@ class NumberDecoder(ValueDecoder):
         """Return the generated number text."""
         return self._buffer
 
-    def value(self) -> int | float:
-        """Return the finalized number as an integer or float."""
+    def value(self) -> float:
+        """Return the finalized JSON number as a float."""
         if not self._finished:
             raise ValueError("Number is not complete.")
 
-        if "." in self._buffer:
-            return float(self._buffer)
-
-        return int(self._buffer)
+        return float(self._buffer)

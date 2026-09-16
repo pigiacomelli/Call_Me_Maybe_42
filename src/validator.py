@@ -102,6 +102,10 @@ class Validator:
             if not isinstance(value, (int, float)) or isinstance(value, bool):
                 raise ValidationError(f"Parameter '{parameter}' must be a number.")
 
+        elif expected_type == "integer":
+            if not isinstance(value, int) or isinstance(value, bool):
+                raise ValidationError(f"Parameter '{parameter}' must be an integer.")
+
         elif expected_type == "boolean":
             if not isinstance(value, bool):
                 raise ValidationError(f"Parameter '{parameter}' must be a boolean.")

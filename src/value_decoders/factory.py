@@ -1,6 +1,7 @@
 """Create constrained decoders for supported schema parameter types."""
 
 from src.value_decoders.base import ValueDecoder
+from src.value_decoders.integer_decoder import IntegerDecoder
 from src.value_decoders.number_decoder import NumberDecoder
 from src.value_decoders.regex_decoder import RegexDecoder
 from src.value_decoders.string_decoder import StringDecoder
@@ -20,6 +21,9 @@ class ValueDecoderFactory:
 
         if parameter_type == "number":
             return NumberDecoder()
+
+        if parameter_type == "integer":
+            return IntegerDecoder()
 
         if parameter_type == "string":
             if "regex" in normalized_name or "pattern" in normalized_name:
