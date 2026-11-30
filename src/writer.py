@@ -25,6 +25,7 @@ class Writer:
                     file,
                     indent=4,
                     ensure_ascii=False,
+                    allow_nan=False,
                 )
 
         except OSError as exc:

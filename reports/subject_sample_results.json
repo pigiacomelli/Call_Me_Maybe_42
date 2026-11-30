@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-09-14T23:10:13.768637+00:00",
+  "generated_at": "2026-09-16T16:25:03.163009+00:00",
   "profile": "subject-sample-11",
   "model": "Qwen/Qwen3-0.6B",
   "total_cases": 11,
   "generated_cases": 11,
-  "elapsed_seconds": 53.784,
+  "elapsed_seconds": 35.045,
   "performance_limit_seconds": 300.0,
   "within_performance_limit": true,
   "metrics": {
@@ -29,8 +29,8 @@
         "prompt": "What is the sum of 2 and 3?",
         "name": "fn_add_numbers",
         "parameters": {
-          "a": 2,
-          "b": 3
+          "a": 2.0,
+          "b": 3.0
         }
       },
       "json_valid": true,
@@ -51,8 +51,8 @@
         "prompt": "What is the sum of 265 and 345?",
         "name": "fn_add_numbers",
         "parameters": {
-          "a": 265,
-          "b": 345
+          "a": 265.0,
+          "b": 345.0
         }
       },
       "json_valid": true,
@@ -152,7 +152,7 @@
         "prompt": "What is the square root of 16?",
         "name": "fn_get_square_root",
         "parameters": {
-          "a": 16
+          "a": 16.0
         }
       },
       "json_valid": true,
@@ -172,7 +172,7 @@
         "prompt": "Calculate the square root of 144",
         "name": "fn_get_square_root",
         "parameters": {
-          "a": 144
+          "a": 144.0
         }
       },
       "json_valid": true,

@@ -32,7 +32,7 @@ def test_validator_valid_json(sample_function: FunctionDefinition) -> None:
     call = FunctionCall(
         prompt="weather",
         name="get_weather",
-        parameters={"location": "Tokyo", "days": 3, "include_alerts": True},
+        parameters={"location": "Tokyo", "days": 3.0, "include_alerts": True},
     )
 
     Validator.validate([call], [sample_function])
@@ -71,7 +71,7 @@ def test_validator_extra_parameter(sample_function: FunctionDefinition) -> None:
         name="get_weather",
         parameters={
             "location": "Tokyo",
-            "days": 3,
+            "days": 3.0,
             "include_alerts": True,
             "extra": "bad",
         },
@@ -85,7 +85,7 @@ def test_validator_extra_parameter(sample_function: FunctionDefinition) -> None:
     ("parameters", "message"),
     [
         (
-            {"location": 123, "days": 3, "include_alerts": True},
+            {"location": 123, "days": 3.0, "include_alerts": True},
             "must be a string",
         ),
         (
@@ -93,7 +93,7 @@ def test_validator_extra_parameter(sample_function: FunctionDefinition) -> None:
             "must be a number",
         ),
         (
-            {"location": "Tokyo", "days": 3, "include_alerts": "yes"},
+            {"location": "Tokyo", "days": 3.0, "include_alerts": "yes"},
             "must be a boolean",
         ),
     ],

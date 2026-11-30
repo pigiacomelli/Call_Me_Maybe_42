@@ -4,6 +4,7 @@ import sys
 
 from src.cli import parse_args
 from src.decoder import Decoder
+from src.decoder.generation_trace import print_generation_event
 from src.generator import Generator
 from src.llm import LLM
 from src.models import FunctionCall
@@ -17,14 +18,16 @@ def run(
     functions_path: str,
     input_path: str,
     output_path: str,
+    trace: bool = False,
 ) -> None:
     """Execute the complete function-calling pipeline."""
     functions = Parser.load_functions(functions_path)
     prompts = Parser.load_prompts(input_path)
     llm = LLM()
+    observer = print_generation_event if trace else None
     generator = Generator(
         selector=Selector(llm),
-        decoder=Decoder(llm),
+        decoder=Decoder(llm, observer=observer),
     )
     results = generator.generate(prompts=prompts, functions=functions)
     function_calls = [FunctionCall.model_validate(result) for result in results]
@@ -40,6 +43,7 @@ def main() -> None:
             functions_path=args.functions_definition,
             input_path=args.input,
             output_path=args.output,
+            trace=args.trace,
         )
     except Exception as exc:
         print(f"Error: {exc}", file=sys.stderr)

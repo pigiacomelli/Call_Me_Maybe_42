@@ -149,3 +149,17 @@ def test_selector_empty_prompt(sample_functions):
         assert result.name == "get_weather"
     except EmptyPromptError:
         pass
+
+
+def test_longer_function_can_extend_a_complete_name():
+    model = MagicMock()
+    model.encode.side_effect = lambda text: {
+        "fn_add": [1], "fn_add_numbers": [1, 2], "\n": [3]
+    }.get(text, [0])
+    model.get_logits.return_value = [0.0, 0.0, 9.0, 0.0]
+    functions = [
+        FunctionDefinition(name=name, description=name, parameters={},
+                           returns=ReturnDefinition(type="number"))
+        for name in ("fn_add", "fn_add_numbers")
+    ]
+    assert Selector(model).select("Add numbers", functions).name == "fn_add_numbers"

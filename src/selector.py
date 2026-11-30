@@ -132,6 +132,15 @@ class Selector:
                 tokenized_functions,
             )
 
+            if self._is_complete_function(generated_ids, tokenized_functions):
+                if not valid_tokens:
+                    break
+                # A newline ends the function name in the selection prompt.
+                stop = self._llm.encode("\n")[0]
+                logits = self._llm.get_logits(input_ids)
+                if logits[stop] >= max(logits[token] for token in valid_tokens):
+                    break
+
             if not valid_tokens:
                 raise ValueError("No function-name continuation is available.")
 
@@ -146,12 +155,6 @@ class Selector:
 
             input_ids.append(next_token)
             generated_ids.append(next_token)
-
-            if self._is_complete_function(
-                generated_ids,
-                tokenized_functions,
-            ):
-                break
 
         for function in tokenized_functions:
             if generated_ids == function["token_ids"]:

@@ -1,24 +1,35 @@
 """Tests for decoder candidate construction helpers."""
 
-import pytest
-
-from src.decoder.candidate_builder import regex_candidates, replacement_candidates
-from src.decoder.exact_value_extractor import ExactValueExtractor
-from src.models import (
-    FunctionDefinition,
-    ParameterDefinition,
-    ReturnDefinition,
+from src.decoder.candidate_builder import (
+    parameter_candidates,
+    quoted_values,
+    regex_candidates,
+    replacement_candidates,
 )
 
 
 def test_quoted_values_support_mixed_quotes() -> None:
     prompt = "Replace 'cat' in \"I'm a cat\" with 'dog'"
 
-    assert ExactValueExtractor.quoted_values(prompt) == [
+    assert quoted_values(prompt) == [
         "cat",
         "I'm a cat",
         "dog",
     ]
+
+
+def test_quoted_values_preserve_empty_string() -> None:
+    assert quoted_values("Reverse the string ''") == [""]
+
+
+def test_parameter_candidates_preserve_empty_string() -> None:
+    candidates = parameter_candidates(
+        "Reverse the string ''",
+        "s",
+        "string",
+    )
+
+    assert candidates == [("quoted_1", "", "quoted value 1: ''")]
 
 
 def test_regex_candidates_prioritize_matching_categories_and_literals() -> None:
@@ -53,190 +64,52 @@ def test_replacement_candidates_use_explicit_value_and_named_symbol() -> None:
     assert symbol == [("asterisks", "*", "one asterisk symbol")]
 
 
-def test_exact_value_fast_path_uses_schema_order_for_numbers() -> None:
-    function = FunctionDefinition(
-        name="add",
-        description="Add values",
-        parameters={
-            "a": ParameterDefinition(type="number"),
-            "b": ParameterDefinition(type="number"),
-        },
-        returns=ReturnDefinition(type="number"),
-    )
+def test_parameter_candidates_preserve_numbers_and_integer_types() -> None:
+    prompt = "Calculate interest on 1234567.89 at 0.0375 for 23 years"
 
-    first = ExactValueExtractor.extract(
-        "Add -2.5 and 7",
-        function,
-        "a",
-        function.parameters["a"],
-    )
-    second = ExactValueExtractor.extract(
-        "Add -2.5 and 7",
-        function,
-        "b",
-        function.parameters["b"],
-    )
+    numbers = parameter_candidates(prompt, "principal", "number")
+    integers = parameter_candidates(prompt, "years", "integer")
 
-    assert first == (True, -2.5)
-    assert second == (True, 7.0)
-    assert isinstance(second[1], float)
+    assert [value for _, value, _ in numbers] == ["1234567.89", "0.0375", "23"]
+    assert [value for _, value, _ in integers] == ["23"]
 
 
-def test_exact_value_fast_path_preserves_integer_schema_type() -> None:
-    function = FunctionDefinition(
-        name="compound_interest",
-        description="Calculate compound interest",
-        parameters={
-            "principal": ParameterDefinition(type="number"),
-            "rate": ParameterDefinition(type="number"),
-            "years": ParameterDefinition(type="integer"),
-        },
-        returns=ReturnDefinition(type="number"),
-    )
-
-    principal = ExactValueExtractor.extract(
-        "Calculate interest on 1000 at 0.05 for 23 years",
-        function,
-        "principal",
-        function.parameters["principal"],
-    )
-    years = ExactValueExtractor.extract(
-        "Calculate interest on 1000 at 0.05 for 23 years",
-        function,
-        "years",
-        function.parameters["years"],
-    )
-
-    assert principal == (True, 1000.0)
-    assert isinstance(principal[1], float)
-    assert years == (True, 23)
-    assert isinstance(years[1], int)
-
-
-def test_exact_value_fast_path_accepts_integral_scientific_notation() -> None:
-    function = FunctionDefinition(
-        name="repeat",
-        description="Repeat a value",
-        parameters={"count": ParameterDefinition(type="integer")},
-        returns=ReturnDefinition(type="string"),
-    )
-
-    result = ExactValueExtractor.extract(
-        "Repeat it 1e3 times",
-        function,
-        "count",
-        function.parameters["count"],
-    )
-
-    assert result == (True, 1000)
-
-
-def test_exact_value_fast_path_uses_quoted_source_text() -> None:
-    function = FunctionDefinition(
-        name="substitute",
-        description="Replace text",
-        parameters={
-            "source_string": ParameterDefinition(type="string"),
-            "regex": ParameterDefinition(type="string"),
-            "replacement": ParameterDefinition(type="string"),
-        },
-        returns=ReturnDefinition(type="string"),
-    )
-
-    result = ExactValueExtractor.extract(
-        "Replace 'cat' with 'dog' in 'the cat sat here'",
-        function,
-        "source_string",
-        function.parameters["source_string"],
-    )
-
-    assert result == (True, "the cat sat here")
-
-
-def test_exact_value_fast_path_prefers_explicit_source_position() -> None:
-    function = FunctionDefinition(
-        name="substitute",
-        description="Replace text",
-        parameters={
-            "source_string": ParameterDefinition(type="string"),
-            "regex": ParameterDefinition(type="string"),
-            "replacement": ParameterDefinition(type="string"),
-        },
-        returns=ReturnDefinition(type="string"),
-    )
-
-    result = ExactValueExtractor.extract(
-        "In 'item-42', replace regex '^item-' with 'product-'",
-        function,
-        "source_string",
-        function.parameters["source_string"],
-    )
-
-    assert result == (True, "item-42")
-
-
-def test_exact_value_fast_path_preserves_explicit_person_name() -> None:
-    function = FunctionDefinition(
-        name="greet",
-        description="Greet a person",
-        parameters={"name": ParameterDefinition(type="string")},
-        returns=ReturnDefinition(type="string"),
-    )
-
-    result = ExactValueExtractor.extract(
-        "Greet Alice",
-        function,
-        "name",
-        function.parameters["name"],
-    )
-
-    assert result == (True, "Alice")
-
-
-def test_exact_value_fast_path_extracts_database_name() -> None:
-    function = FunctionDefinition(
-        name="execute_query",
-        description="Execute a query",
-        parameters={
-            "query": ParameterDefinition(type="string"),
-            "database": ParameterDefinition(type="string"),
-        },
-        returns=ReturnDefinition(type="string"),
-    )
-
-    result = ExactValueExtractor.extract(
-        "Run the query 'SELECT 1' on the system database",
-        function,
-        "database",
-        function.parameters["database"],
-    )
-
-    assert result == (True, "system")
-
-
-@pytest.mark.parametrize(
-    ("prompt", "expected"),
-    [
-        ("Format template: Hello {user}'s profile!", "Hello {user}'s profile!"),
-        ('Format template: Say "hello" to {name}', 'Say "hello" to {name}'),
-    ],
-)
-def test_exact_value_fast_path_preserves_complete_template(
-    prompt: str,
-    expected: str,
-) -> None:
-    function = FunctionDefinition(
-        name="format_template",
-        description="Format a template",
-        parameters={"template": ParameterDefinition(type="string")},
-        returns=ReturnDefinition(type="string"),
-    )
-
-    result = ExactValueExtractor.extract(
-        prompt,
-        function,
+def test_parameter_candidates_preserve_complete_template() -> None:
+    candidates = parameter_candidates(
+        'Format template: Say "hello" to {name}',
         "template",
-        function.parameters["template"],
+        "string",
     )
 
-    assert result == (True, expected)
+    assert candidates[0][1] == 'Say "hello" to {name}'
+
+
+def test_parameter_candidates_use_explicit_source_position() -> None:
+    candidates = parameter_candidates(
+        "Replace 'cat' with 'dog' in 'the cat sat here'",
+        "source_string",
+        "string",
+    )
+
+    assert candidates == [
+        ("source_text", "the cat sat here", "source text in the request")
+    ]
+
+
+def test_parameter_candidates_find_path_encoding_and_database() -> None:
+    path_prompt = "Read C:\\Users\\john\\config.ini with latin-1 encoding"
+    database_prompt = "Run 'SELECT 1' on the system database"
+
+    path = parameter_candidates(path_prompt, "path", "string")
+    encoding = parameter_candidates(path_prompt, "encoding", "string")
+    database = parameter_candidates(database_prompt, "database", "string")
+
+    assert any(value == r"C:\Users\john\config.ini" for _, value, _ in path)
+    assert any(value == "latin-1" for _, value, _ in encoding)
+    assert any(value == "system" for _, value, _ in database)
+
+
+def test_source_words_cannot_override_explicit_pattern_or_empty_replacement() -> None:
+    prompt = "Replace regex '[0-9]+' with '' in 'vowels 123'"
+    assert [value for _, value, _ in regex_candidates(prompt)] == ["[0-9]+"]
+    assert [value for _, value, _ in replacement_candidates(prompt)] == [""]

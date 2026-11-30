@@ -1,5 +1,7 @@
 """Validate generated function calls against their definitions."""
 
+import math
+
 from src.errors import ValidationError
 from src.models import FunctionCall, FunctionDefinition
 
@@ -99,7 +101,7 @@ class Validator:
                 raise ValidationError(f"Parameter '{parameter}' must be a string.")
 
         elif expected_type == "number":
-            if not isinstance(value, (int, float)) or isinstance(value, bool):
+            if not isinstance(value, float) or not math.isfinite(value):
                 raise ValidationError(f"Parameter '{parameter}' must be a number.")
 
         elif expected_type == "integer":

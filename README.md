@@ -37,8 +37,8 @@ flowchart LR
     C[Function definitions] --> B
     B --> D[LLM function selector]
     D --> E[Decoder facade]
-    E --> E1[Exact value extractor]
-    E --> E2[Semantic candidate selector]
+    E --> E1[Prompt candidate builder]
+    E1 --> E2[Constrained candidate selector]
     E --> E3[Constrained value generator]
     E3 --> E4[Value decoders]
     E3 -.-> E5[Trace observer]
@@ -50,8 +50,9 @@ flowchart LR
 - `Parser` loads both input files into strict Pydantic models.
 - `Selector` uses Qwen logits to choose only among the supplied function names.
 - `Decoder` is a small facade that routes each parameter to a focused component.
-- `ExactValueExtractor` handles only structurally unambiguous prompt values.
-- `SemanticCandidateSelector` constrains regex and replacement choices.
+- `candidate_builder` derives schema-compatible values that actually occur in the prompt.
+- `SemanticCandidateSelector` decodes function arguments, regexes, and replacements
+  through finite candidate tries.
 - `ConstrainedValueGenerator` owns the token loop and exposes replaceable tracing and
   recovery extension points.
 - `Validator` checks function names, required parameters, extra parameters, and types.
@@ -77,8 +78,19 @@ Run with explicit paths:
 uv run python -m src \
   --functions_definition data/input/functions_definition.json \
   --input data/input/function_calling_tests.json \
-  --output data/output/function_calling_results.json
+  --output data/output/function_calls.json
 ```
+
+Add `--trace` to display the selected function, the strategy and result for each
+parameter, and each token accepted by the constrained parameter generator. The trace
+is written to the terminal's diagnostic stream and does not change the generated JSON:
+
+```bash
+uv run python -m src --trace
+```
+
+Prompt-derived candidates and semantic candidates emit their constrained label tokens;
+fallback schema generation emits the actual value tokens.
 
 The output directory is generated at runtime and is intentionally excluded from Git.
 To use Python's debugger or remove local caches:
@@ -96,21 +108,24 @@ tokens that continue at least one candidate name, masks all other logits, and ch
 the highest-scoring valid token. Generation stops only when the token sequence exactly
 matches a supplied function name.
 
-Parameter decoding is driven by the selected schema:
+Parameter decoding is driven by the selected schema and never returns a value through a
+separate direct-extraction path:
 
-1. The parameter type selects a finite-state decoder for JSON numbers, integers,
-   strings, or booleans. Regex semantics use a separate finite candidate selector.
-2. The decoder tests vocabulary tokens against its current state and exposes only legal
-   continuations.
-3. Invalid-token logits are replaced with negative infinity.
-4. The highest-scoring remaining token is appended to the context.
-5. Generation ends only in a final state accepted by that parameter decoder.
+1. The candidate builder identifies values from the prompt that are compatible with the
+   parameter type and role.
+2. The LLM decodes one candidate label through a prefix trie. At every step, only tokens
+   that continue an allowed label remain valid.
+3. Each previous numeric argument consumes one matching occurrence in the request.
+   Repeated numeric literals remain available for later arguments.
+4. When no prompt candidate is available, a finite-state decoder for JSON numbers,
+   integers, strings, or booleans restricts the vocabulary token by token.
+5. Invalid-token logits are replaced with negative infinity, and generation ends only
+   in a state accepted by the schema decoder.
 
-For regular expressions and replacement strings, ambiguous requests are converted into
-a small set of prompt-derived semantic candidates. The LLM then selects one candidate
-through the same prefix-constrained process. Explicit quoted values and unambiguous
-numbers can safely take a direct extraction path; this avoids unnecessary inference
-without replacing the required LLM-based function selection.
+Regular expressions and replacement strings use the same candidate-trie process with
+semantic candidates such as numbers, vowels, or an explicit quoted expression. Even a
+single candidate traverses its constrained token sequence; there is no
+`ExactValueExtractor` or direct parameter-return path.
 
 The JSON object itself is never requested as unconstrained free text. Python creates its
 fixed keys and Pydantic validates the complete call against the chosen function before
@@ -126,7 +141,7 @@ is written.
 - **Strict models:** unknown input fields are rejected instead of being silently ignored.
 - **Small decoders:** separate finite-state machines make type rules testable and easier
   to explain during peer review.
-- **Composable orchestration:** extraction, semantic candidate selection, token
+- **Composable orchestration:** candidate construction, constrained selection, token
   generation, tracing, and recovery have independent interfaces, keeping the main
   decoder small and making bonus features additive.
 - **Deterministic output structure:** only semantic choices are delegated to the model;
@@ -149,19 +164,13 @@ The final subject-sample benchmark was executed end to end with
 | Parameter accuracy | 100% |
 | Valid JSON | 100% |
 | Schema validity | 100% |
-| Elapsed time | 53.78 seconds |
+| Elapsed time | 35.05 seconds |
 | Subject limit | 300 seconds |
 
-The direct extraction path and candidate short-circuit reduced the same benchmark from
-342.10 seconds to 53.78 seconds, while preserving 11/11 exact results. Runtime depends
-on CPU, memory pressure, and whether model files are already cached. The detailed result
-is stored in `reports/subject_sample_results.json`.
-
-An additional 100-case generalization benchmark completed with 100/100 exact calls,
-100% schema-valid JSON, and a measured runtime of 424.37 seconds. This larger internal
-suite is not the 11-case subject performance profile; it exercises more varied names,
-signed and decimal numbers, Unicode strings, and regular expressions. Its detailed
-result is stored in `reports/benchmark_results.json`.
+The measured run uses constrained candidate decoding for prompt values and finite-state
+token decoding as its fallback; it does not use direct parameter extraction. Runtime
+depends on CPU, memory pressure, and whether model files are already cached. The
+detailed result is stored in `reports/subject_sample_results.json`.
 
 ## Challenges Faced
 
@@ -170,10 +179,12 @@ strings. Two failures were especially visible: a numeric example became a litera
 pattern, and a vowel replacement confused the match pattern with the replacement value.
 Constraining those decisions to named, prompt-derived candidates fixed the ambiguity.
 
-The first accurate version reached 11/11 but exceeded five minutes. Profiling showed
-that obvious values were still being generated token by token. Extracting only values
-that are structurally unambiguous, returning a sole valid candidate immediately, and
-caching token filters brought the measured runtime below the subject limit.
+Generating every parameter from the full type-compatible vocabulary preserved the
+public result but took 116.41 seconds and reduced the private set to 7/11 because the
+small model truncated a long number and hallucinated string continuations. Restricting
+the model to prompt-derived, schema-compatible candidate tries restored 11/11 on both
+sets while keeping every parameter on a decoding path. The final measured public run
+completed in 35.05 seconds, below the five-minute limit.
 
 Vocabulary handling was another source of complexity because byte-level BPE tokens are
 not always directly readable Unicode. A local reversible byte-to-Unicode mapping decodes
@@ -182,8 +193,8 @@ the public vocabulary file without importing tokenizer internals.
 ## Testing Strategy
 
 The test suite covers parsers, writers, Pydantic validation, function selection,
-number/integer/boolean/string state machines, semantic regex selection, direct
-extraction, token masking, and common
+number/integer/boolean/string state machines, prompt-derived candidate construction,
+semantic selection, token masking, tracing, and common
 failure paths. Run all checks with:
 
 ```bash
@@ -191,7 +202,7 @@ uv run pytest -q
 make lint
 ```
 
-The current suite contains 68 passing tests. The benchmark invokes the real CLI in a
+The current suite contains 71 passing tests. The benchmark invokes the real CLI in a
 subprocess, reads the generated file, and independently measures JSON validity, function
 accuracy, parameter accuracy, schema validity, exact accuracy, and elapsed time:
 
@@ -206,19 +217,31 @@ Additional deterministic cases are available through `tests/generate_100_prompts
 to exercise varied names, signed and decimal numbers, quoted Unicode strings, and regex
 substitutions.
 
+An empty function list is rejected with a clear error. The required output schema has no
+representation for a "no matching function" result, so prompts are otherwise resolved
+to the best supplied function by the LLM rather than inventing a non-schema sentinel.
+
 ## Implemented Bonus Features
 
 - **Performance optimizations:** reusable string-token caches, prefiltered numeric and
-  boolean vocabularies, deterministic extraction of unambiguous values, and immediate
-  completion when only one constrained candidate remains.
-- **Comprehensive test suite:** 68 tests cover parsing, validation, serialization,
-  selector behavior, every supported value decoder, masking, extraction edge cases,
+  boolean vocabularies, prompt-derived candidate tries, and deterministic forced-token
+  continuation when only one constrained choice remains.
+- **Comprehensive test suite:** 71 tests cover parsing, validation, serialization,
+  selector behavior, every supported value decoder, masking, candidate edge cases,
   and error paths. End-to-end benchmarks additionally measure accuracy, schema
   validity, JSON validity, and runtime with the real model.
+- **Generation visualization:** `--trace` displays the selected function, parameter
+  strategy, token ID and text, partial value, and valid-token count in the terminal.
 
 These are the only bonus items claimed as complete. Multi-model support, a fully
-reimplemented tokenizer, nested argument schemas, generation visualization, and
-advanced retry-based recovery are not claimed.
+reimplemented tokenizer, nested argument schemas, and advanced retry-based recovery
+are not claimed.
+
+## Study Guide
+
+`GUIA_DE_ESTUDO.md` is a detailed Portuguese companion covering the current code path,
+LLM and Transformer fundamentals, tokenization, inference, constrained decoding,
+function-calling security, testing, limitations, and defense questions.
 
 ## Resources
 

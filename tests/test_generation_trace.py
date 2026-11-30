@@ -1,7 +1,13 @@
 """Tests for constrained-generation observation hooks."""
 
+import pytest
+
 from src.decoder.constrained_generator import ConstrainedValueGenerator
-from src.decoder.generation_trace import GenerationStep
+from src.decoder.generation_trace import (
+    GenerationStep,
+    TraceMessage,
+    print_generation_event,
+)
 from src.models import FunctionDefinition, ParameterDefinition, ReturnDefinition
 
 
@@ -94,3 +100,35 @@ def test_generator_recovers_when_no_valid_token_exists() -> None:
     )
 
     assert value == "... [MAX_TOKENS]"
+
+
+def test_terminal_trace_escapes_tokens_and_uses_stderr(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    event = GenerationStep(
+        parameter_name="text",
+        step=2,
+        token_id=42,
+        token_text="hello\n",
+        value_text='"hello\n',
+        valid_token_count=7,
+    )
+
+    print_generation_event(event)
+
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert captured.err == (
+        "[trace] parameter=text step=2 token_id=42 "
+        "token='hello\\n' value='\"hello\\n' valid_tokens=7\n"
+    )
+
+
+def test_terminal_trace_prints_high_level_message(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    print_generation_event(TraceMessage("function=add"))
+
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert captured.err == "[trace] function=add\n"
